@@ -1,0 +1,123 @@
+/* ===== layout 7, pe ecran mare: fiecare zona are numele ei in grid ===== */
+#grid-pagina {
+    display: grid;
+    margin-top: var(--spatiu-grid);
+    gap: var(--spatiu-grid);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-areas:
+        "z1 z1 z1 z1 z1 z1 z1 z1"
+        "z2 z2 z2 z2 z8 z8 z8 z8"
+        "z5 z5 z6 z6 z8 z8 z8 z8"
+        "z4 z4 z4 z3 z3 z3 z7 z7";
+}
+
+#prezentare { grid-area: z1; }
+#zona-2 { grid-area: z2; }
+#calendar { grid-area: z3; }
+#evenimente { grid-area: z4; }
+#zona-5 { grid-area: z5; }
+#zona-6 { grid-area: z6; }
+#date-site { grid-area: z7; }
+#service { grid-area: z8; }
+
+/* zonele cu doua sectiuni: stau una sub alta, iar a doua umple locul ramas */
+#zona-2, #zona-5, #zona-6 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spatiu-grid);
+}
+
+#video, #intrebari, #pareri {
+    flex-grow: 1;
+}
+
+/* ca zonele sa se vada separat: fundal, bordura, colturi rotunjite, umbra */
+#grid-pagina section {
+    padding: var(--spatiu-zona);
+    background-color: var(--culoare-zona);
+    border: 1px solid var(--culoare-link);
+    border-radius: var(--raza);
+    box-shadow: 0 0.1rem 0.4rem var(--culoare-albastra);
+}
+
+#grid-pagina #service {
+    background-color: var(--culoare-fundal);
+}
+
+#grid-pagina #prezentare {
+    background-color: var(--culoare-fundal);
+    border: 0.2rem solid var(--culoare-baza);
+}
+
+/* altfel ar ramane un spatiu gol in josul zonei */
+#grid-pagina section > :last-child, #service article > :last-child {
+    margin-bottom: 0;
+}
+
+/* articolele din zona 8 */
+#service article {
+    margin-bottom: 1rem;
+    padding: var(--spatiu-zona);
+    background-color: var(--culoare-zona);
+    border-left: 0.4rem solid var(--culoare-baza);
+    border-radius: var(--raza);
+}
+
+/* zona 1, Z-pattern: ochiul merge ca litera Z, deci titlu sus, imagine la mijloc, doua texte jos */
+#prezentare {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+#prezentare hgroup, #prezentare figure {
+    grid-column: 1 / 3;
+}
+
+#prezentare hgroup {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 0.15rem solid var(--culoare-baza);
+}
+
+#prezentare h2 {
+    margin: 0;
+    font-size: 2rem;
+    border: none;
+}
+
+#prezentare p {
+    margin: 0;
+}
+
+/* ===== tableta: 4 coloane, zonele sunt asezate altfel ===== */
+@media screen and (max-width: 1000px) {
+    #grid-pagina {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+            "z1 z1 z1 z1"
+            "z2 z2 z2 z2"
+            "z8 z8 z8 z8"
+            "z5 z5 z6 z6"
+            "z4 z4 z3 z3"
+            "z7 z7 z7 z7";
+    }
+}
+
+/* ===== telefon: zonele vin una sub alta ===== */
+@media screen and (max-width: 600px) {
+    #grid-pagina {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "z1" "z2" "z8" "z4" "z3" "z5" "z6" "z7";
+    }
+
+    #prezentare, #prezentare hgroup {
+        display: block;
+    }
+
+    #prezentare p, #prezentare figure {
+        margin: 0.8rem 0;
+    }
+}
