@@ -1,60 +1,64 @@
 #tabel-program {
-    width: 100%;
-    border-collapse: collapse;
-    border: 6px inset var(--culoare-link);
-    background-color: var(--culoare-fundal);
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 6px inset var(--culoare-link);
+	background-color: var(--culoare-fundal);
 }
 
 /* descrierea apare sub tabel */
 #tabel-program caption {
-    caption-side: bottom;
-    color: var(--culoare-gri);
-    padding-top: 0.5rem;
-    font-size: 0.85rem;
+	caption-side: bottom;
+	color: var(--culoare-gri);
+	padding-top: 0.5rem;
+	font-size: 0.85rem;
 }
 
 /* bordura de 1px intre celule (bordura de jos e data mai jos, pe randuri) */
 #tabel-program th, #tabel-program td {
-    padding: 0.4rem;
-    text-align: center;
-    border-left: 1px solid var(--culoare-link);
-    border-right: 1px solid var(--culoare-link);
+	padding: 0.4rem;
+	text-align: center;
+	border-left: 1px solid var(--culoare-link);
+}
+
+#tabel-program tr > :first-child {
+	border-left: none;
 }
 
 /* Randul 1 din tabel e cel din thead, deci in tbody randul 1 e de fapt al doilea.
    Deasupra un rand par din tabel -> culoarea 1; deasupra un rand impar -> culoarea 2. */
 #tabel-program tbody tr:nth-child(odd) > * {
-    border-bottom: 1px solid var(--culoare-baza);
+	border-bottom: 1px solid var(--culoare-baza);
 }
 
 #tabel-program thead tr > *,
 #tabel-program tbody tr:nth-child(even) > *,
 #tabel-program tbody td[rowspan] {
-    border-bottom: 1px solid var(--culoare-link);
+	border-bottom: 1px solid var(--culoare-link);
 }
 
 #tabel-program thead, #tabel-program tfoot {
-    font-weight: bold;
-    background-color: var(--culoare-baza-deschisa);
+	font-weight: bold;
+	background-color: var(--culoare-baza-deschisa);
 }
 
 /* conturul semitransparent care apare treptat in jurul randului */
 #tabel-program tr {
-    outline: 6px solid transparent;
-    transition: outline-color 0.5s;
+	outline: 6px solid transparent;
+	transition: outline-color 0.5s;
 }
 
 #tabel-program tr:hover {
-    outline-color: var(--culoare-contur);
+	outline-color: var(--culoare-contur);
 }
 
 /* daca tabelul nu incape, scroll orizontal are doar containerul lui, nu pagina */
 .container-tabel {
-    overflow-x: auto;
+	overflow-x: auto;
 }
 
 @media screen and (max-width: 600px) {
-    #tabel-program {
-        min-width: 35rem;
-    }
+	#tabel-program {
+		min-width: 35rem;
+	}
 }

@@ -1,197 +1,197 @@
 /* ===== schema cromatica: cele 5 culori din Adobe Color, armonia Split complementary, baza #e8590c ===== */
 body {
-    --culoare-baza: #e8590c;                /* highlight, borduri importante */
-    --culoare-albastra: #0caae8;            /* umbra zonelor */
-    --culoare-verde: #0ce895;               /* highlight: pretul nou, intrebarea deschisa */
-    --culoare-maro: #694a3a;                /* citate, linkuri vizitate */
-    --culoare-gri: #3a5b69;                 /* textul mic de sub imagini si tabele */
+	--culoare-baza: #e8590c;                /* highlight, borduri importante */
+	--culoare-albastra: #0caae8;            /* umbra zonelor */
+	--culoare-verde: #0ce895;               /* highlight: pretul nou, intrebarea deschisa */
+	--culoare-maro: #694a3a;                /* citate, linkuri vizitate */
+	--culoare-gri: #3a5b69;                 /* textul mic de sub imagini si tabele */
 
-    /* nuante mai deschise sau mai inchise de portocaliu si albastru */
-    --culoare-baza-deschisa: #ffd9c2;       /* fundal pentru antete si hover */
-    --culoare-baza-vie: #ffa366;            /* textul meniului la hover (se vede pe fundal inchis) */
-    --culoare-text: #123047;                /* text, header, footer */
-    --culoare-link: #0b5f8f;                /* linkuri, borduri */
-    --culoare-zona: #dcebf4;                /* fundal pentru zone */
-    --culoare-fundal: #f4f7f9;              /* fundalul paginii, text pe inchis */
-    --culoare-contur: rgb(232 89 12 / 0.7); /* culoarea de baza, transparenta */
+	/* nuante mai deschise sau mai inchise de portocaliu si albastru */
+	--culoare-baza-deschisa: #ffd9c2;       /* fundal pentru antete si hover */
+	--culoare-baza-vie: #ffa366;            /* textul meniului la hover (se vede pe fundal inchis) */
+	--culoare-text: #123047;                /* text, header, footer */
+	--culoare-link: #0b5f8f;                /* linkuri, borduri */
+	--culoare-zona: #dcebf4;                /* fundal pentru zone */
+	--culoare-fundal: #f4f7f9;              /* fundalul paginii, text pe inchis */
+	--culoare-contur: rgb(232 89 12 / 0.7); /* culoarea de baza, transparenta */
 
-    /* spatieri */
-    --spatiu-pagina: 4rem;
-    --spatiu-grid: 1.5rem;
-    --spatiu-zona: 1.2rem;
-    --raza: 0.6rem;
+	/* spatieri */
+	--spatiu-pagina: 4rem;
+	--spatiu-grid: 1.5rem;
+	--spatiu-zona: 1.2rem;
+	--raza: 0.6rem;
 }
 
 html {
-    font-size: 18px;
-    transition: font-size 0.5s;
-    scroll-behavior: smooth;
+	font-size: 18px;
+	transition: font-size 0.5s;
+	scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    padding: 0 var(--spatiu-pagina);
-    font-family: "Exo 2", sans-serif;
-    line-height: 1.5;
-    color: var(--culoare-text);
-    background-color: var(--culoare-fundal);
+	margin: 0;
+	padding: 0 var(--spatiu-pagina);
+	font-family: "Exo 2", sans-serif;
+	line-height: 1.5;
+	color: var(--culoare-text);
+	background-color: var(--culoare-fundal);
 }
 
 * {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 h1, h2, h3 {
-    line-height: 1.2;
+	line-height: 1.2;
 }
 
 h2, h3 {
-    margin: 0 0 0.8rem 0;
+	margin: 0 0 0.8rem 0;
 }
 
 h2 {
-    font-size: 1.5rem;
-    border-bottom: 0.15rem solid var(--culoare-baza);
+	font-size: 1.5rem;
+	border-bottom: 0.15rem solid var(--culoare-baza);
 }
 
 h3 {
-    font-size: 1.2rem;
+	font-size: 1.2rem;
 }
 
 header, footer {
-    padding: var(--spatiu-zona);
-    color: var(--culoare-fundal);
-    background-color: var(--culoare-text);
+	padding: var(--spatiu-zona);
+	color: var(--culoare-fundal);
+	background-color: var(--culoare-text);
 }
 
 header {
-    border-radius: 0 0 var(--raza) var(--raza);
+	border-radius: 0 0 var(--raza) var(--raza);
 }
 
 h1 {
-    margin: 1rem 0 0 0;
-    font-size: 2.2rem;
-    text-align: center;
+	margin: 1rem 0 0 0;
+	font-size: 2.2rem;
+	text-align: center;
 }
 
 footer {
-    margin-top: var(--spatiu-grid);
-    border-radius: var(--raza) var(--raza) 0 0;
+	margin-top: var(--spatiu-grid);
+	border-radius: var(--raza) var(--raza) 0 0;
 }
 
 main a {
-    color: var(--culoare-link);
-    overflow-wrap: break-word;
+	color: var(--culoare-link);
+	overflow-wrap: break-word;
 }
 
 footer a {
-    color: var(--culoare-fundal);
+	color: var(--culoare-fundal);
 }
 
 address {
-    font-style: normal;
-    line-height: 1.8;
+	font-style: normal;
+	line-height: 1.8;
 }
 
 ul, dd {
-    margin-left: 1rem;
-    padding-left: 0;
+	margin-left: 1rem;
+	padding-left: 0;
 }
 
 details {
-    margin-bottom: 0.6rem;
-    padding-left: 0.6rem;
-    border-left: 0.2rem solid var(--culoare-baza);
+	margin-bottom: 0.6rem;
+	padding-left: 0.6rem;
+	border-left: 0.2rem solid var(--culoare-baza);
 }
 
 summary {
-    cursor: pointer;
-    font-weight: bold;
+	cursor: pointer;
+	font-weight: bold;
 }
 
 details[open] {
-    border-left-color: var(--culoare-verde);
+	border-left-color: var(--culoare-verde);
 }
 
 ins {
-    text-decoration-color: var(--culoare-verde);
-    text-decoration-thickness: 0.2rem;
+	text-decoration-color: var(--culoare-verde);
+	text-decoration-thickness: 0.2rem;
 }
 
 blockquote {
-    margin: 1rem 0;
-    padding-left: 0.8rem;
-    border-left: 0.2rem solid var(--culoare-maro);
-    font-style: italic;
+	margin: 1rem 0;
+	padding-left: 0.8rem;
+	border-left: 0.2rem solid var(--culoare-maro);
+	font-style: italic;
 }
 
 math {
-    font-size: 1.4rem;
+	font-size: 1.4rem;
 }
 
 /* ===== elemente media: latime in procente, cu minim si maxim ===== */
 figure {
-    margin: 0;
+	margin: 0;
 }
 
 figcaption {
-    color: var(--culoare-gri);
-    padding-top: 0.3rem;
-    font-size: 0.85rem;
+	color: var(--culoare-gri);
+	padding-top: 0.3rem;
+	font-size: 0.85rem;
 }
 
 #prezentare img {
-    display: block;
-    width: 100%;
-    min-width: 200px;
-    max-width: 1600px;
-    border-radius: var(--raza);
+	display: block;
+	width: 100%;
+	min-width: 200px;
+	max-width: 1600px;
+	border-radius: var(--raza);
 }
 
 #turbina img {
-    display: block;
-    width: 70%;
-    min-width: 180px;
-    max-width: 480px;
-    margin: auto;
-    border-radius: var(--raza);
+	display: block;
+	width: 70%;
+	min-width: 180px;
+	max-width: 480px;
+	margin: auto;
+	border-radius: var(--raza);
 }
 
 /* ===== ecran mediu ===== */
 @media screen and (max-width: 1000px) {
-    html {
-        font-size: 17px;
-    }
+	html {
+		font-size: 17px;
+	}
 
-    body {
-        --spatiu-pagina: 1.5rem;
-        --spatiu-grid: 1rem;
-    }
+	body {
+		--spatiu-pagina: 1.5rem;
+		--spatiu-grid: 1rem;
+	}
 }
 
 /* ===== ecran mic ===== */
 @media screen and (max-width: 600px) {
-    html {
-        font-size: 16px;
-    }
+	html {
+		font-size: 16px;
+	}
 
-    body {
-        --spatiu-pagina: 0.4rem;
-        --spatiu-grid: 0.6rem;
-        --spatiu-zona: 0.8rem;
-    }
+	body {
+		--spatiu-pagina: 0.4rem;
+		--spatiu-grid: 0.6rem;
+		--spatiu-zona: 0.8rem;
+	}
 
-    /* pe ecran mic oprim animatia iconului */
-    .fa-spin {
-        animation: none;
-    }
+	/* pe ecran mic oprim animatia iconului */
+	.fa-spin {
+		animation: none;
+	}
 }
 
 /* captura schemei cromatice trebuie sa incapa si pe telefon */
 .schema-cromatica img {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    max-width: 45rem;
-    height: auto;
+	display: block;
+	width: 100%;
+	min-width: 0;
+	max-width: 45rem;
+	height: auto;
 }

@@ -1,177 +1,177 @@
 body {
-  --meniu-fundal: var(--culoare-text);
-  --meniu-text: var(--culoare-fundal);
-  --meniu-text-hover: var(--culoare-baza-vie);
-  --meniu-linie: var(--culoare-baza);
+	--meniu-fundal: var(--culoare-text);
+	--meniu-text: var(--culoare-fundal);
+	--meniu-text-hover: var(--culoare-baza-vie);
+	--meniu-linie: var(--culoare-baza);
 }
 
 nav .meniu > li > ul a, nav .meniu > li > a, nav .meniu > li > div {
-  display: block;
-  padding: 0.5rem 0.8rem;
-  color: var(--meniu-text);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.4s;
+	display: block;
+	padding: 0.5rem 0.8rem;
+	color: var(--meniu-text);
+	text-decoration: none;
+	cursor: pointer;
+	transition: color 0.4s;
 }
 nav .meniu > li > ul a:hover, nav .meniu > li > a:hover, nav .meniu > li > div:hover, nav .meniu > li > ul a:focus-visible, nav .meniu > li > a:focus-visible, nav .meniu > li > div:focus-visible {
-  color: var(--meniu-text-hover);
+	color: var(--meniu-text-hover);
 }
 
 nav {
-  position: relative;
-  z-index: 2;
+	position: relative;
+	z-index: 2;
 }
 nav ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background-color: var(--meniu-fundal);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background-color: var(--meniu-fundal);
 }
 nav #ch-meniu, nav #hamburger {
-  display: none;
+	display: none;
 }
 nav .meniu {
-  display: flex;
-  justify-content: center;
+	display: flex;
+	justify-content: center;
 }
 nav .meniu > li {
-  position: relative;
+	position: relative;
 }
 nav .meniu > li > a, nav .meniu > li > div {
-  font-weight: bold;
+	font-weight: bold;
 }
 nav .meniu > li > ul {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 13rem;
-  border-top: 0.15rem solid var(--meniu-linie);
-  transform: scale(0);
-  transform-origin: 2rem top;
-  transition: transform 0.4s;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 13rem;
+	border-top: 0.15rem solid var(--meniu-linie);
+	transform: scale(0);
+	transform-origin: 2rem top;
+	transition: transform 0.4s;
 }
 nav .meniu > li:hover > ul, nav .meniu > li:has(:focus-visible) > ul {
-  transform: scale(1);
+	transform: scale(1);
 }
 nav #opt-acasa > a .text-meniu {
-  opacity: 0;
-  transition: opacity 0.4s;
+	opacity: 0;
+	transition: opacity 0.4s;
 }
 nav #opt-acasa > a:hover .text-meniu, nav #opt-acasa > a:focus-visible .text-meniu {
-  opacity: 1;
+	opacity: 1;
 }
 
 @media screen and (max-width: 1000px) {
-  nav {
-    font-size: 0.85rem;
-  }
-  nav .meniu > li > a, nav .meniu > li > div {
-    padding: 0.5rem 1.5rem;
-    font-size: 1.2rem;
-  }
-  nav .meniu .text-meniu {
-    display: none;
-  }
+	nav {
+		font-size: 0.85rem;
+	}
+	nav .meniu > li > a, nav .meniu > li > div {
+		padding: 0.5rem 1.5rem;
+		font-size: 1.2rem;
+	}
+	nav .meniu .text-meniu {
+		display: none;
+	}
 }
 @media screen and (max-width: 600px) {
-  nav #ch-meniu:checked ~ .meniu, nav .meniu > li:hover > ul, nav .meniu > li:has(:focus-visible) > ul {
-    mask-image: linear-gradient(to bottom, black 33%, transparent 66%);
-    mask-size: 100% 300%;
-    mask-repeat: no-repeat;
-    animation: apare-meniu 0.8s;
-  }
-  nav {
-    font-size: 1rem;
-    min-height: 2.2rem;
-  }
-  nav #ch-meniu {
-    display: block;
-    position: absolute;
-    opacity: 0;
-  }
-  nav #hamburger {
-    display: block;
-    position: relative;
-    width: 2.2rem;
-    height: 1.8rem;
-    cursor: pointer;
-  }
-  nav #hamburger span {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 0.3rem;
-    border-radius: 0.15rem;
-    background-color: var(--meniu-text);
-    animation: apare-bara 0.8s backwards;
-  }
-  nav #hamburger span:nth-child(1) {
-    top: 0rem;
-    animation-delay: 0ms;
-  }
-  nav #hamburger span:nth-child(2) {
-    top: 0.6rem;
-    animation-delay: 300ms;
-  }
-  nav #hamburger span:nth-child(3) {
-    top: 1.2rem;
-    animation-delay: 600ms;
-  }
-  nav #ch-meniu:focus-visible ~ #hamburger {
-    outline: 0.15rem solid var(--meniu-linie);
-  }
-  nav .meniu {
-    display: none;
-    position: absolute;
-    width: 100%;
-    text-align: center;
-  }
-  nav .meniu > li > a, nav .meniu > li > div {
-    padding: 0.5rem;
-    font-size: 1rem;
-  }
-  nav .meniu > li > ul {
-    display: none;
-    position: static;
-    width: 100%;
-    transform: none;
-  }
-  nav .meniu > li:hover > ul, nav .meniu > li:has(:focus-visible) > ul {
-    display: block;
-    transform: none;
-  }
-  nav .meniu .text-meniu {
-    display: inline;
-  }
-  nav .meniu #opt-acasa > a .text-meniu {
-    display: none;
-  }
-  nav #ch-meniu:checked ~ .meniu {
-    display: block;
-  }
+	nav #ch-meniu:checked ~ .meniu, nav .meniu > li:hover > ul, nav .meniu > li:has(:focus-visible) > ul {
+		mask-image: linear-gradient(to bottom, black 33%, transparent 66%);
+		mask-size: 100% 300%;
+		mask-repeat: no-repeat;
+		animation: apare-meniu 0.8s;
+	}
+	nav {
+		font-size: 1rem;
+		min-height: 2.2rem;
+	}
+	nav #ch-meniu {
+		display: block;
+		position: absolute;
+		opacity: 0;
+	}
+	nav #hamburger {
+		display: block;
+		position: relative;
+		width: 2.2rem;
+		height: 1.8rem;
+		cursor: pointer;
+	}
+	nav #hamburger span {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 0.3rem;
+		border-radius: 0.15rem;
+		background-color: var(--meniu-text);
+		animation: apare-bara 0.8s backwards;
+	}
+	nav #hamburger span:nth-child(1) {
+		top: 0rem;
+		animation-delay: 0ms;
+	}
+	nav #hamburger span:nth-child(2) {
+		top: 0.6rem;
+		animation-delay: 300ms;
+	}
+	nav #hamburger span:nth-child(3) {
+		top: 1.2rem;
+		animation-delay: 600ms;
+	}
+	nav #ch-meniu:focus-visible ~ #hamburger {
+		outline: 0.15rem solid var(--meniu-linie);
+	}
+	nav .meniu {
+		display: none;
+		position: absolute;
+		width: 100%;
+		text-align: center;
+	}
+	nav .meniu > li > a, nav .meniu > li > div {
+		padding: 0.5rem;
+		font-size: 1rem;
+	}
+	nav .meniu > li > ul {
+		display: none;
+		position: static;
+		width: 100%;
+		transform: none;
+	}
+	nav .meniu > li:hover > ul, nav .meniu > li:has(:focus-visible) > ul {
+		display: block;
+		transform: none;
+	}
+	nav .meniu .text-meniu {
+		display: inline;
+	}
+	nav .meniu #opt-acasa > a .text-meniu {
+		display: none;
+	}
+	nav #ch-meniu:checked ~ .meniu {
+		display: block;
+	}
 }
 @keyframes apare-meniu {
-  from {
-    mask-position: 0 100%;
-  }
-  to {
-    mask-position: 0 0;
-  }
+	from {
+		mask-position: 0 100%;
+	}
+	to {
+		mask-position: 0 0;
+	}
 }
 @keyframes apare-bara {
-  0% {
-    opacity: 0;
-    background-color: var(--meniu-linie);
-    transform: translateX(-3rem);
-  }
-  60% {
-    opacity: 0.7;
-    background-color: var(--meniu-text-hover);
-    transform: translateX(0.5rem) rotate(10deg);
-  }
-  100% {
-    opacity: 1;
-    background-color: var(--meniu-text);
-    transform: none;
-  }
+	0% {
+		opacity: 0;
+		background-color: var(--meniu-linie);
+		transform: translateX(-3rem);
+	}
+	60% {
+		opacity: 0.7;
+		background-color: var(--meniu-text-hover);
+		transform: translateX(0.5rem) rotate(10deg);
+	}
+	100% {
+		opacity: 1;
+		background-color: var(--meniu-text);
+		transform: none;
+	}
 }
