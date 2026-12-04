@@ -19,7 +19,30 @@
 </head>
 <body id="inceput">
 <header>
+<nav>
+<ul>
+<li>
+<a href="index.html">Acasa</a>
+<ul>
+<li><a href="#prezentare">Prezentare</a></li>
 
+<li><a href="#evenimente">Evenimente</a></li>
+<li><a href="#service">Service si tuning</a></li>
+
+<li><a href="#intrebari">Intrebari</a></li>
+</ul>
+</li>
+<li><a href="#service">Produse</a></li>
+<li>
+                    Galerii
+                    <ul>
+<li><a href="#prezentare">Porsche 911</a></li>
+<li><a href="#turbina">Turbina</a></li>
+</ul>
+</li>
+<li><a href="#prezentare">Despre noi</a></li>
+</ul>
+</nav>
 <h1>Garaj Turbo</h1>
 </header>
 <main>
@@ -34,13 +57,83 @@
 </section>
 
 
-
-
-
-
+<section id="service">
+<h2>Service si tuning</h2>
+<article id="remapare">
+<h3>Remapare ECU</h3>
+<p><abbr title="Engine Control Unit">ECU</abbr> este calculatorul motorului. Prin <dfn>remapare</dfn>, adica rescrierea hartilor dupa care calculatorul dozeaza combustibilul si presiunea turbo, motorul da mai multa putere fara piese noi.</p>
+<p><strong>Nu facem remapare la masini cu martorul de motor aprins!</strong> Mai intai reparam defectul.</p>
+<p>Puterea se calculeaza din cuplu si turatie:</p>
+<!-- puterea in kW: cuplul inmultit cu turatia, impartit la 9549 -->
+<math display="block">
+<mi>P</mi>
+<mo>=</mo>
+<mfrac>
+<mrow><mi>M</mi><mo>⋅</mo><mi>n</mi></mrow>
+<mn>9549</mn>
+</mfrac>
+</math>
+<p>unde P este puterea in kW, M cuplul in N·m, iar n turatia in rotatii pe minut.</p>
+</article>
+<article id="turbina">
+<h3>Turbina</h3>
+ 
+<p>O <b>turbina</b> mai mare aduce putere la turatii inalte, dar creste si <i lang="en">turbo lag</i>-ul, adica intarzierea cu care apare presiunea. De aceea alegem turbina dupa cum folosesti masina, nu dupa catalog.</p>
+<p>Despre intarzierea turbinei poti citi aici: <a href="https://en.wikipedia.org/wiki/Turbocharger#Turbo_lag_and_boost_threshold">https://<wbr>en.wikipedia.org/<wbr>wiki/<wbr>Turbocharger<wbr>#Turbo_lag<wbr>_and<wbr>_boost<wbr>_threshold</a>.</p>
+</article>
+<article id="suspensie">
+<h3>Suspensie si jante</h3>
+<dl>
+<dt>Suspensie reglabila</dt>
+<dd>amortizoare cu filet (<i lang="en">coilovers</i>), la care se regleaza inaltimea si duritatea</dd>
+<dt>Jante</dt>
+<dd>jante din aliaj, mai usoare decat cele de serie, montate si echilibrate la noi</dd>
+</dl>
+<p>Montajul pentru o <b>suspensie reglabila</b> costa <s>900 de lei</s> <ins>750 de lei</ins> pana la finalul lunii.</p>
+<p>Regulile pentru masini modificate le gasesti pe <a href="https://www.rarom.ro" rel="noopener" target="_blank">site-ul Registrului Auto Roman</a>.</p>
+</article>
+</section>
+<section id="intrebari">
+<h2>Intrebari frecvente</h2>
+<!-- summary ramane vizibil; raspunsul se deschide la apasare -->
+<details>
+<summary>Pierd garantia masinii daca fac tuning?</summary>
+<p>Se poate, pentru piesele afectate de modificare. Intreaba inainte reprezentanta de la care ai masina.</p>
+</details>
+<details>
+<summary>Cat dureaza o remapare ECU?</summary>
+<p>Cam trei ore, cu tot cu cele doua masuratori pe un stand dinamometric.</p>
+</details>
+<details>
+<summary>Pot aduce piese cumparate din alta parte?</summary>
+<p>Da, le montam, dar garantia pentru piesa o da magazinul de unde ai luat-o.</p>
+</details>
+</section>
+<section id="pareri">
+<h2>Pareri si locuri libere</h2>
+<p>Nota clientilor: <meter high="8" low="5" max="10" min="0" optimum="10" value="9.2">9,2 din 10</meter> 9,2 din 10</p>
+<p>Locuri ramase la atelierul de sambata: <meter high="15" low="6" max="20" min="0" optimum="20" value="4">4 din 20</meter> 4 din 20</p>
+<blockquote>
+<p>Am venit pentru jante si am plecat cu lista completa a ce trebuia reparat inainte. Mi-a placut ca nu au incercat sa-mi vanda nimic in plus.</p>
+</blockquote>
+<p><a download="sigla-garaj-turbo.png" href="resurse/ico/web-app-manifest-512x512.png">Descarca sigla Garaj Turbo</a> pentru un autocolant.</p>
+</section>
+<section id="evenimente">
+<h2>Evenimente</h2>
+<ul>
+<li><time datetime="2026-12-12T10:00">12 decembrie, ora 10</time>, <b>Ziua standului deschis</b> - masuram gratuit puterea pentru primele 10 masini.</li>
+<li><time datetime="2026-12-19T11:00">19 decembrie, ora 11</time>, <b>Atelier de jante</b> - iti aratam cum se verifica o janta indoita.</li>
+<li><time datetime="2027-01-16T12:30">16 ianuarie, ora 12:30</time>, <b>Intalnirea clientilor</b> - venim cu masinile si stam la povesti.</li>
+</ul>
+</section>
 </main>
 <footer>
-
+<address>
+            Telefon: <a href="tel:+40700000000">0700 000 000</a><br>
+            E-mail: <a href="mailto:contact@garaj-turbo.example">contact@garaj-turbo.example</a><br>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Facultatea+de+Matematica+si+Informatica+Bucuresti">Garaj Turbo<br>Strada Pistonului nr. 14<br>Bucuresti, sector 1</a><br>
+<a href="https://wa.me/40700000000">Scrie-ne pe WhatsApp</a>
+</address>
 <p><a href="#inceput">Inapoi la inceputul paginii</a> | </p>
 <p><small>© Garaj Turbo, <time datetime="2026-12-02">2 decembrie 2026</time></small></p>
 </footer>
