@@ -1,4 +1,4 @@
-/* rombul e de fapt un patrat rotit cu 45 de grade */
+/* patratul rotit cu 45 de grade (rombul) */
 #link-top {
     position: fixed;
     right: 1.5rem;
@@ -15,8 +15,8 @@
     transition: background-color 0.5s, opacity 0.5s;
 }
 
-/* triunghiul: elementul are dimensiunea 0, se vad doar bordurile lui;
-   il rotesc invers fata de romb ca sa stea drept, iar raza ii rotunjeste baza (con) */
+/* triunghiul: fara latime si inaltime, desenat doar din borduri;
+   rotirea inversa il tine drept, iar raza ii rotunjeste baza (con) */
 #triunghi {
     width: 0;
     height: 0;

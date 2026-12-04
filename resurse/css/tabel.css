@@ -5,7 +5,7 @@
     background-color: var(--culoare-fundal);
 }
 
-/* caption sta normal sus, aici il mut sub tabel */
+/* descrierea apare sub tabel */
 #tabel-program caption {
     caption-side: bottom;
     color: var(--culoare-gri);
@@ -13,7 +13,7 @@
     font-size: 0.85rem;
 }
 
-/* linia de 1px dintre celule; cea de jos o pun mai jos, la randuri */
+/* bordura de 1px intre celule (bordura de jos e data mai jos, pe randuri) */
 #tabel-program th, #tabel-program td {
     padding: 0.4rem;
     text-align: center;
@@ -21,7 +21,7 @@
     border-right: 1px solid var(--culoare-link);
 }
 
-/* Atentie la numarat: randul 1 e in thead, deci primul rand din tbody e al doilea din tabel.
+/* Randul 1 din tabel e cel din thead, deci in tbody randul 1 e de fapt al doilea.
    Deasupra un rand par din tabel -> culoarea 1; deasupra un rand impar -> culoarea 2. */
 #tabel-program tbody tr:nth-child(odd) > * {
     border-bottom: 1px solid var(--culoare-baza);
@@ -38,7 +38,7 @@
     background-color: var(--culoare-baza-deschisa);
 }
 
-/* la hover apare incet un contur in jurul randului */
+/* conturul semitransparent care apare treptat in jurul randului */
 #tabel-program tr {
     outline: 6px solid transparent;
     transition: outline-color 0.5s;
@@ -48,7 +48,7 @@
     outline-color: var(--culoare-contur);
 }
 
-/* daca nu incape pe ecran, se deruleaza doar tabelul, nu toata pagina */
+/* daca tabelul nu incape, scroll orizontal are doar containerul lui, nu pagina */
 .container-tabel {
     overflow-x: auto;
 }

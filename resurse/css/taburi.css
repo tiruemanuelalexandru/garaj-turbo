@@ -1,4 +1,4 @@
-/* in html taburile sunt primele, dar le vreau in dreapta, de aceea row-reverse */
+/* iframe-ul in stanga, taburile in dreapta (in html taburile sunt primele, de aceea row-reverse) */
 .container-iframe {
     display: flex;
     flex-direction: row-reverse;
@@ -36,7 +36,7 @@
     transition: width 0.4s, padding-left 0.4s, background-color 0.4s;
 }
 
-/* cand trec cu mouse-ul, tabul iese spre dreapta si devine mai deschis */
+/* la hover tabul iese spre dreapta si se deschide la culoare */
 .taburi-iframe a:hover, .taburi-iframe a:focus-visible {
     width: 100%;
     padding-left: 1rem;

@@ -1,0 +1,199 @@
+// Se compileaza cu: sass resurse/scss/meniu.scss resurse/css/meniu.css --no-source-map
+$timp: 0.4s;
+$timp-aparitie: 0.8s;
+$spatiu-optiune: 0.5rem;
+$ecran-mediu: 1000px;
+$ecran-mic: 600px;
+$nr-bare: 3;
+$distanta-bare: 0.6rem;
+
+// culorile meniului stau in variabile CSS, ca sa poata fi schimbate odata cu tema
+body {
+    --meniu-fundal: var(--culoare-text);
+    --meniu-text: var(--culoare-fundal);
+    --meniu-text-hover: var(--culoare-baza-vie);
+    --meniu-linie: var(--culoare-baza);
+}
+
+// stilul comun pentru optiuni si suboptiuni (folosit cu @extend)
+%optiune {
+    display: block;
+    padding: $spatiu-optiune 0.8rem;
+    color: var(--meniu-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color $timp;
+
+    &:hover, &:focus-visible {
+        color: var(--meniu-text-hover);
+    }
+}
+
+nav {
+    position: relative;
+    z-index: 2;
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        background-color: var(--meniu-fundal);
+    }
+
+    #ch-meniu, #hamburger {
+        display: none;
+    }
+
+    .meniu {
+        display: flex;
+        justify-content: center;
+
+        > li {
+            position: relative;
+
+            > a, > div {
+                @extend %optiune;
+                font-weight: bold;
+            }
+
+            // submeniul: scalat la 0, din punctul de sub butonul lui
+            > ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 13rem;
+                border-top: 0.15rem solid var(--meniu-linie);
+                transform: scale(0);
+                transform-origin: 2rem top;
+                transition: transform $timp;
+
+                a {
+                    @extend %optiune;
+                }
+            }
+
+            &:hover > ul, &:has(:focus-visible) > ul {
+                transform: scale(1);
+            }
+        }
+    }
+
+    // textul "Acasa" apare treptat la hover
+    #opt-acasa {
+        > a .text-meniu {
+            opacity: 0;
+            transition: opacity $timp;
+        }
+
+        > a:hover .text-meniu, > a:focus-visible .text-meniu {
+            opacity: 1;
+        }
+    }
+}
+
+// ===== ecran mediu: text mai mic, la optiunile principale raman doar iconurile =====
+@media screen and (max-width: $ecran-mediu) {
+    nav {
+        font-size: 0.85rem;
+
+        .meniu > li > a, .meniu > li > div {
+            padding: $spatiu-optiune 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .meniu .text-meniu {
+            display: none;
+        }
+    }
+}
+
+// ===== ecran mic: hamburger =====
+@media screen and (max-width: $ecran-mic) {
+    // masca e de 3 ori mai inalta decat meniul; mutand-o, meniul apare de sus in jos
+    %masca {
+        mask-image: linear-gradient(to bottom, black 33%, transparent 66%);
+        mask-size: 100% 300%;
+        mask-repeat: no-repeat;
+    }
+
+    nav {
+        font-size: 1rem;
+        min-height: 2.2rem;
+
+        #ch-meniu {
+            display: block;
+            position: absolute;
+            opacity: 0;
+        }
+
+        #hamburger {
+            display: block;
+            position: relative;
+            width: 2.2rem;
+            height: 1.8rem;
+            cursor: pointer;
+
+            span {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 0.3rem;
+                border-radius: 0.15rem;
+                background-color: var(--meniu-text);
+            }
+
+            // barele apar pe rand, la 300ms una dupa alta
+            @for $i from 1 through $nr-bare {
+                span:nth-child(#{$i}) {
+                    top: ($i - 1) * $distanta-bare;
+                }
+            }
+        }
+
+        #ch-meniu:focus-visible ~ #hamburger {
+            outline: 0.15rem solid var(--meniu-linie);
+        }
+
+        .meniu {
+            display: none;
+            position: absolute;
+            width: 100%;
+            text-align: center;
+
+            > li {
+                > a, > div {
+                    padding: $spatiu-optiune;
+                    font-size: 1rem;
+                }
+
+                > ul {
+                    display: none;
+                    position: static;
+                    width: 100%;
+                    transform: none;
+                }
+
+                &:hover > ul, &:has(:focus-visible) > ul {
+                    @extend %masca;
+                    display: block;
+                    transform: none;
+                }
+            }
+
+            .text-meniu {
+                display: inline;
+            }
+
+            // prima pagina ramane doar cu iconul-casuta
+            #opt-acasa > a .text-meniu {
+                display: none;
+            }
+        }
+
+        #ch-meniu:checked ~ .meniu {
+            @extend %masca;
+            display: block;
+        }
+    }
+}
+

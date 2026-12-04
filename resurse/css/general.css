@@ -1,21 +1,21 @@
-/* ===== culorile site-ului: am pornit de la portocaliu (#e8590c), iar Adobe Color mi-a dat restul (Split complementary) ===== */
+/* ===== schema cromatica: cele 5 culori din Adobe Color, armonia Split complementary, baza #e8590c ===== */
 body {
-    --culoare-baza: #e8590c;                /* portocaliul: ce vreau sa iasa in evidenta */
+    --culoare-baza: #e8590c;                /* highlight, borduri importante */
     --culoare-albastra: #0caae8;            /* umbra zonelor */
     --culoare-verde: #0ce895;               /* highlight: pretul nou, intrebarea deschisa */
     --culoare-maro: #694a3a;                /* citate, linkuri vizitate */
     --culoare-gri: #3a5b69;                 /* textul mic de sub imagini si tabele */
 
-    /* aceleasi culori, dar mai deschise sau mai inchise */
+    /* nuante mai deschise sau mai inchise de portocaliu si albastru */
     --culoare-baza-deschisa: #ffd9c2;       /* fundal pentru antete si hover */
-    --culoare-baza-vie: #ffa366;            /* textul meniului la hover; e deschis ca sa se vada pe inchis */
+    --culoare-baza-vie: #ffa366;            /* textul meniului la hover (se vede pe fundal inchis) */
     --culoare-text: #123047;                /* text, header, footer */
     --culoare-link: #0b5f8f;                /* linkuri, borduri */
     --culoare-zona: #dcebf4;                /* fundal pentru zone */
     --culoare-fundal: #f4f7f9;              /* fundalul paginii, text pe inchis */
-    --culoare-contur: rgb(232 89 12 / 0.7); /* tot portocaliul, dar 70% opac */
+    --culoare-contur: rgb(232 89 12 / 0.7); /* culoarea de baza, transparenta */
 
-    /* spatiile; le schimb de aici pentru tot site-ul */
+    /* spatieri */
     --spatiu-pagina: 4rem;
     --spatiu-grid: 1.5rem;
     --spatiu-zona: 1.2rem;
@@ -84,7 +84,7 @@ main a {
     overflow-wrap: break-word;
 }
 
-header a, footer a {
+footer a {
     color: var(--culoare-fundal);
 }
 
@@ -129,7 +129,7 @@ math {
     font-size: 1.4rem;
 }
 
-/* ===== imagini si video: latimea e in procente, dar nu scade sub minim si nu trece de maxim ===== */
+/* ===== elemente media: latime in procente, cu minim si maxim ===== */
 figure {
     margin: 0;
 }
@@ -181,7 +181,7 @@ figcaption {
         --spatiu-zona: 0.8rem;
     }
 
-    /* pe telefon iconul nu se mai misca */
+    /* pe ecran mic oprim animatia iconului */
     .fa-spin {
         animation: none;
     }

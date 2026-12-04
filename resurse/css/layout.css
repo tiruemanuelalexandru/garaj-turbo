@@ -1,4 +1,4 @@
-/* ===== layout 7, pe ecran mare: fiecare zona are numele ei in grid ===== */
+/* ===== gridul paginii (layout 7), ecran mare ===== */
 #grid-pagina {
     display: grid;
     margin-top: var(--spatiu-grid);
@@ -20,7 +20,7 @@
 #date-site { grid-area: z7; }
 #service { grid-area: z8; }
 
-/* zonele cu doua sectiuni: stau una sub alta, iar a doua umple locul ramas */
+/* zonele cu doua sectiuni: una sub alta, a doua se intinde pana jos */
 #zona-2, #zona-5, #zona-6 {
     display: flex;
     flex-direction: column;
@@ -31,7 +31,7 @@
     flex-grow: 1;
 }
 
-/* ca zonele sa se vada separat: fundal, bordura, colturi rotunjite, umbra */
+/* izolarea vizuala: fundal, bordura, colturi rotunjite, umbra */
 #grid-pagina section {
     padding: var(--spatiu-zona);
     background-color: var(--culoare-zona);
@@ -49,7 +49,7 @@
     border: 0.2rem solid var(--culoare-baza);
 }
 
-/* altfel ar ramane un spatiu gol in josul zonei */
+/* ultimul element din zona nu mai adauga spatiu sub el */
 #grid-pagina section > :last-child, #service article > :last-child {
     margin-bottom: 0;
 }
@@ -63,7 +63,7 @@
     border-radius: var(--raza);
 }
 
-/* zona 1, Z-pattern: ochiul merge ca litera Z, deci titlu sus, imagine la mijloc, doua texte jos */
+/* zona 1, Z-pattern: titlu si subtitlu (sus), imagine (mijloc), doua texte (jos) */
 #prezentare {
     display: grid;
     gap: 1rem;
@@ -92,7 +92,7 @@
     margin: 0;
 }
 
-/* ===== tableta: 4 coloane, zonele sunt asezate altfel ===== */
+/* ===== ecran mediu: 4 coloane, alta forma ===== */
 @media screen and (max-width: 1000px) {
     #grid-pagina {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -106,7 +106,7 @@
     }
 }
 
-/* ===== telefon: zonele vin una sub alta ===== */
+/* ===== ecran mic: fara coloane ===== */
 @media screen and (max-width: 600px) {
     #grid-pagina {
         grid-template-columns: minmax(0, 1fr);
