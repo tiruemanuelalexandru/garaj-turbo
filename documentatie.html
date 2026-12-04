@@ -5,6 +5,7 @@
     <meta name="author" content="Tiru Emanuel-Alexandru">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Garaj Turbo - documentatia proiectului</title>
+    <link rel="stylesheet" href="resurse/css/general.css">
 </head>
 <body>
     <main>
@@ -12,11 +13,52 @@
         <p><a href="index.html">Inapoi la pagina principala</a></p>
 
         <section>
+            <h2>Schema cromatica</h2>
+            <figure class="schema-cromatica">
+                <img src="resurse/imagini/schema-adobe-color.jpg" alt="Schema Split complementary din Adobe Color: portocaliu, albastru, verde, maro si gri-albastrui">
+                <figcaption>Schema din Adobe Color, cu cele cinci culori folosite in site.</figcaption>
+            </figure>
+            <p>Schema a fost generata cu <a href="https://color.adobe.com/create/color-wheel">Adobe Color</a>, pornind de la portocaliul <b>#e8590c</b>, cu armonia <b>Split complementary</b>: culoarea de baza si cele doua culori vecine cu opusul ei de pe roata culorilor.</p>
+            <ul>
+                <li>#e8590c - portocaliu (baza): borduri si elemente scoase in evidenta</li>
+                <li>#0caae8 - albastru: umbra zonelor</li>
+                <li>#0ce895 - verde: pretul nou si intrebarea deschisa</li>
+                <li>#694a3a - maro: bordura citatelor</li>
+                <li>#3a5b69 - gri-albastrui: textul mic de sub imagini si tabele</li>
+            </ul>
+            <p>Pentru text si fundaluri am folosit si nuante mai deschise sau mai inchise de portocaliu si albastru:</p>
+            <ul>
+                <li>#ffd9c2 - fundalul antetului de tabel si al taburilor</li>
+                <li>#ffa366 - elemente scoase in evidenta pe fundal inchis</li>
+                <li>#123047 - text, header, footer</li>
+                <li>#0b5f8f - linkuri si borduri</li>
+                <li>#dcebf4 - fundalul zonelor</li>
+                <li>#f4f7f9 - fundalul paginii</li>
+            </ul>
+            <p>Motivul alegerii: portocaliul sugereaza energie, viteza si actiune, deci se potriveste cu tuningul auto. Albastrul sugereaza incredere si precizie tehnica, lucruri pe care clientul le cauta la un service. Verdele apare rar, doar unde e o veste buna sau un element activ. Split complementary pastreaza contrastul puternic dintre culori calde si reci, dar e mai blanda decat o schema complementara simpla.</p>
+        </section>
+
+        <section>
+            <h2>Principii de design folosite</h2>
+            <p>Rolurile zonelor sunt alese pentru tema garajului: prezentare, program, evenimente, promotii, acces la informatii si intrebari, programari, informatii despre atelier si servicii. Sunt folosite texte reale in locul continutului provizoriu.</p>
+            <ul>
+                <li><b>Ierarhie vizuala</b>: titlul site-ului, apoi imaginea mare din prima zona, apoi titlurile zonelor, apoi textul (dimensiuni 2.2rem, 2rem, 1.5rem, 1.2rem, 1rem).</li>
+                <li><b>Z-pattern</b> in zona de prezentare: titlu in stanga sus, subtitlu in dreapta sus, imagine, apoi text in stanga si in dreapta jos.</li>
+                <li><b>Contrast</b>: text inchis pe fundal deschis; portocaliu doar unde vrem atentie.</li>
+                <li><b>Proximitate</b>: informatiile legate intre ele stau in aceeasi zona, iar zonele sunt separate prin gap.</li>
+                <li><b>Aliniere si repetitie</b>: toate zonele au aceeasi bordura, umbra, colturi si padding.</li>
+                <li><b>Spatiu liber</b>: marginile paginii si distantele dintre zone scad odata cu ecranul.</li>
+            </ul>
+        </section>
+
+        <section>
             <h2>Bibliografie</h2>
             <ul>
                 <li>Cerintele, slide-urile si proiectul-exemplu „Dulcelind" de la curs: Irina Ciocan, <a href="http://irinaciocan.ro/tehnici_web/">irinaciocan.ro/tehnici_web</a></li>
                 <li>Documentatie HTML si CSS: <a href="https://developer.mozilla.org">developer.mozilla.org</a></li>
+                <li>Fontul Exo 2: <a href="https://fonts.google.com/specimen/Exo+2">Google Fonts</a>, licenta <a href="https://github.com/google/fonts/blob/main/ofl/exo2/OFL.txt">SIL Open Font License 1.1</a></li>
                 <li>Sigla geometrica a site-ului; variantele si codul pentru favicon: <a href="https://realfavicongenerator.net">RealFaviconGenerator</a></li>
+                <li>Iconuri: <a href="https://fontawesome.com">Font Awesome Free</a>, <a href="https://fontawesome.com/license/free">licente pentru fonturi, iconuri si cod</a></li>
                 <li>Imaginea principala: „Porsche 911 Carrera 2 'RWB'", autor Charles, licenta <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_2_%27RWB%27_(964,_1993)_(55672142777).jpg">Wikimedia Commons</a> (decupata si redimensionata)</li>
                 <li>Imaginea turbinei: „Turbocharger 3", autor Tiia Monto, licenta <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Turbocharger_3.jpg">Wikimedia Commons</a> (redimensionata)</li>
                 <li>Videoclipuri YouTube: <a href="https://www.youtube.com/watch?v=6U6cn_m4-HM">Motorservice Group</a>, <a href="https://www.youtube.com/watch?v=xmr14nCivZA">Engineering Explained</a>, <a href="https://www.youtube.com/watch?v=pBW6Y_3OG_I">Camshaft Chronicles</a></li>
