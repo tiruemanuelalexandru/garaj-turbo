@@ -1,0 +1,94 @@
+/* fisier incarcat cu media="print" */
+
+@page :left {
+    margin: 1.5cm 0.5cm 1.5cm 2.5cm;
+}
+
+@page :right {
+    margin: 1.5cm 2.5cm 1.5cm 0.5cm;
+}
+
+body {
+    padding: 0;
+    background: none;
+}
+
+/* bannerul: scos din footer si pus in susul primei pagini */
+#banner {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    margin: 0;
+    padding: 0.5rem;
+    text-align: center;
+    border: 2px dotted black;
+}
+
+/* meniul, linkul spre inceput, elementele media si ce depinde de ele */
+nav, #link-top, figure, img, iframe, video, audio, #video, #turbina small {
+    display: none !important; /* are prioritate fata de selectorii cu id din celelalte fisiere */
+}
+
+/* prima pagina: doar titlul, centrat pe orizontala si pe verticala */
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 95vh;
+    break-after: page;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    text-decoration: underline;
+}
+
+header, footer {
+    color: black;
+    background: none;
+}
+
+footer {
+    break-before: page;
+}
+
+/* gridul devine block, ca sa nu se taie celulele intre pagini */
+#grid-pagina, #prezentare, #prezentare hgroup, #zona-2, #zona-5, #zona-6 {
+    display: block;
+}
+
+#grid-pagina section {
+    margin-bottom: 1rem;
+    box-shadow: none;
+}
+
+/* sectiunile scurte si articolele nu se rup intre doua pagini */
+#grid-pagina section:not(#service), article {
+    break-inside: avoid;
+}
+
+h2, h3 {
+    break-after: avoid;
+}
+
+/* linkurile arata ca textul normal */
+main a, footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* watermark: position fixed il repeta pe fiecare pagina */
+body::after {
+    content: "Tiru Emanuel-Alexandru";
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 100px;
+    height: 2cm;
+    border: 5px double black;
+    text-align: center;
+    font-size: 0.75rem;
+    opacity: 0.65;
+}
