@@ -1,0 +1,60 @@
+#tabel-program {
+    width: 100%;
+    border-collapse: collapse;
+    border: 6px inset var(--culoare-link);
+    background-color: var(--culoare-fundal);
+}
+
+/* caption sta normal sus, aici il mut sub tabel */
+#tabel-program caption {
+    caption-side: bottom;
+    color: var(--culoare-gri);
+    padding-top: 0.5rem;
+    font-size: 0.85rem;
+}
+
+/* linia de 1px dintre celule; cea de jos o pun mai jos, la randuri */
+#tabel-program th, #tabel-program td {
+    padding: 0.4rem;
+    text-align: center;
+    border-left: 1px solid var(--culoare-link);
+    border-right: 1px solid var(--culoare-link);
+}
+
+/* Atentie la numarat: randul 1 e in thead, deci primul rand din tbody e al doilea din tabel.
+   Deasupra un rand par din tabel -> culoarea 1; deasupra un rand impar -> culoarea 2. */
+#tabel-program tbody tr:nth-child(odd) > * {
+    border-bottom: 1px solid var(--culoare-baza);
+}
+
+#tabel-program thead tr > *,
+#tabel-program tbody tr:nth-child(even) > *,
+#tabel-program tbody td[rowspan] {
+    border-bottom: 1px solid var(--culoare-link);
+}
+
+#tabel-program thead, #tabel-program tfoot {
+    font-weight: bold;
+    background-color: var(--culoare-baza-deschisa);
+}
+
+/* la hover apare incet un contur in jurul randului */
+#tabel-program tr {
+    outline: 6px solid transparent;
+    transition: outline-color 0.5s;
+}
+
+#tabel-program tr:hover {
+    outline-color: var(--culoare-contur);
+}
+
+/* daca nu incape pe ecran, se deruleaza doar tabelul, nu toata pagina */
+.container-tabel {
+    overflow-x: auto;
+}
+
+@media screen and (max-width: 600px) {
+    #tabel-program {
+        min-width: 35rem;
+    }
+}
