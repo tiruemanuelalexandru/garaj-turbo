@@ -1,0 +1,27 @@
+	<meta charset="UTF-8">
+	<meta name="author" content="Tiru Emanuel-Alexandru">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<link rel="icon" type="image/png" href="/resurse/ico/favicon-96x96.png" sizes="96x96">
+	<link rel="icon" type="image/svg+xml" href="/resurse/ico/favicon.svg">
+	<link rel="shortcut icon" href="/resurse/ico/favicon.ico">
+	<link rel="apple-touch-icon" sizes="180x180" href="/resurse/ico/apple-touch-icon.png">
+	<meta name="apple-mobile-web-app-title" content="Garaj Turbo">
+	<link rel="manifest" href="/resurse/ico/site.webmanifest">
+	<meta name="msapplication-TileColor" content="#123047">
+	<meta name="msapplication-TileImage" content="/resurse/ico/mstile-150x150.png">
+
+	<!-- font extern (Google Fonts) si iconuri (Font Awesome) -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&amp;display=swap">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+	<!-- stilurile comune tuturor paginilor -->
+	<link rel="stylesheet" href="/resurse/css/general.css">
+	<link rel="stylesheet" href="/resurse/css/meniu.css">
+	<link rel="stylesheet" href="/resurse/css/linkuri.css">
+	<link rel="stylesheet" href="/resurse/css/link-top.css">
+	<!-- stilurile doar pentru pagina curenta -->
+<% for (let stil of locals.stiluri || []) { %>    <link rel="stylesheet" href="/resurse/css/<%= stil %>.css">
+<% } %>    <link rel="stylesheet" href="/resurse/css/printare.css" media="print">

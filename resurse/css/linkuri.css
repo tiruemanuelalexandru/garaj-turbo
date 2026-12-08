@@ -1,0 +1,39 @@
+/* linkuri vizitate */
+main a:visited {
+	color: var(--culoare-vizitat);
+}
+
+footer a:visited {
+	color: var(--culoare-baza-vie);
+}
+
+/* linkurile externe (href incepe cu http) au simbolul in fata */
+a[href^="http"]::before {
+	content: "⮳";
+	font-size: 1.5em; /* cu 50% mai mare decat textul linkului */
+	line-height: 1;
+	transition: color 0.4s;
+}
+
+a[href^="http"]:hover::before {
+	color: var(--culoare-baza);
+}
+
+/* pata de culoare din spatele linkului: are dimensiunea 0 si creste la hover */
+main a {
+	background-image: radial-gradient(var(--culoare-baza-vie) 0%, var(--culoare-baza-vie) 40%, transparent 80%, transparent 100%);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 0 0;
+	border: 1px solid transparent;
+	transition: background-size 0.5s;
+}
+
+main a:hover {
+	background-size: 100% 100%;
+}
+
+/* bordura apare cat timp tinem apasat pe link */
+main a:active {
+	border-color: var(--culoare-text);
+}

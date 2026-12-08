@@ -11,6 +11,7 @@ body {
 	--culoare-baza-vie: #ffa366;            /* textul meniului la hover (se vede pe fundal inchis) */
 	--culoare-text: #123047;                /* text, header, footer */
 	--culoare-link: #0b5f8f;                /* linkuri, borduri */
+	--culoare-vizitat: var(--culoare-maro); /* linkuri vizitate */
 	--culoare-zona: #dcebf4;                /* fundal pentru zone */
 	--culoare-fundal: #f4f7f9;              /* fundalul paginii, text pe inchis */
 	--culoare-contur: rgb(232 89 12 / 0.7); /* culoarea de baza, transparenta */
@@ -146,6 +147,10 @@ figcaption {
 	min-width: 200px;
 	max-width: 1600px;
 	border-radius: var(--raza);
+}
+
+#turbina > a {
+	display: block;
 }
 
 #turbina img {

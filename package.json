@@ -1,0 +1,23 @@
+{
+	"name": "garaj-turbo",
+	"version": "1.0.0",
+	"description": "Site pentru o firma virtuala de tuning auto: piese, montaj si service",
+	"main": "index.js",
+	"scripts": {
+		"start": "node index.js"
+	},
+	"keywords": [
+		"tuning auto",
+		"piese tuning",
+		"turbina",
+		"suspensie",
+		"jante"
+	],
+	"author": "Tiru Emanuel-Alexandru",
+	"license": "ISC",
+	"type": "commonjs",
+	"dependencies": {
+		"ejs": "^7.0.2",
+		"express": "^5.3.0"
+	}
+}

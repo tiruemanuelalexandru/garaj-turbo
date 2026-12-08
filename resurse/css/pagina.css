@@ -1,0 +1,24 @@
+/* paginile simple: despre, documentatie, eroare */
+main > section {
+	margin-top: var(--spatiu-grid);
+	padding: var(--spatiu-zona);
+	background-color: var(--culoare-zona);
+	border: 1px solid var(--culoare-link);
+	border-radius: var(--raza);
+	box-shadow: 0 0.1rem 0.4rem var(--culoare-albastra);
+}
+
+ol {
+	margin-left: 1rem;
+	padding-left: 0.5rem;
+}
+
+#eroare {
+	text-align: center;
+}
+
+#eroare img {
+	width: 40%;
+	min-width: 150px;
+	max-width: 300px;
+}

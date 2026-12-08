@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - <%= locals.titlu %></title>
+	<meta name="description" content="Pagina de eroare a site-ului Garaj Turbo.">
+	<%- include("../fragmente/head", { stiluri: ["pagina"] }) %>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section id="eroare">
+			<h2><%= locals.titlu %></h2>
+			<img src="<%= locals.imagine %>" alt="Semn pentru eroarea: <%= locals.titlu %>">
+			<p><%= locals.text %></p>
+			<p><a href="/">Mergi la prima pagina</a></p>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

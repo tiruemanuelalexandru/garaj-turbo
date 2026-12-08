@@ -1,0 +1,45 @@
+{
+	"cale_baza": "/resurse/imagini/erori",
+	"eroare_default": {
+		"titlu": "Ceva nu a mers",
+		"text": "A aparut o problema in atelierul nostru. Te rugam sa incerci din nou putin mai tarziu.",
+		"imagine": "default.svg"
+	},
+	"info_erori": [
+		{
+			"identificator": 400,
+			"status": true,
+			"titlu": "Cerere gresita",
+			"text": "Fisierele cu extensia ejs sunt doar pentru server. Cere pagina fara extensie.",
+			"imagine": "400.svg"
+		},
+		{
+			"identificator": 403,
+			"status": true,
+			"titlu": "Acces interzis",
+			"text": "Aici intra doar mecanicii. Nu poti vedea continutul acestui folder.",
+			"imagine": "403.svg"
+		},
+		{
+			"identificator": 404,
+			"status": true,
+			"titlu": "Pagina nu exista",
+			"text": "Ai luat-o pe un drum inchis. Verifica adresa sau intoarce-te la prima pagina.",
+			"imagine": "404.svg"
+		},
+		{
+			"identificator": 405,
+			"status": true,
+			"titlu": "Metoda nepermisa",
+			"text": "Pagina aceasta poate fi doar citita. Nu poti trimite date catre ea.",
+			"imagine": "405.svg"
+		},
+		{
+			"identificator": 414,
+			"status": true,
+			"titlu": "Adresa prea lunga",
+			"text": "Adresa ceruta are prea multe caractere. Scurteaz-o si incearca din nou.",
+			"imagine": "414.svg"
+		}
+	]
+}
