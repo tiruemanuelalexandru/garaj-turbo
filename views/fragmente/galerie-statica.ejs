@@ -1,0 +1,17 @@
+		<section id="galerie">
+			<h2>Galeria lunii <%= luna %></h2>
+			<div class="galerie-statica">
+			<% for (let imag of imagini) { -%>
+				<figure>
+					<picture>
+						<source srcset="<%= imag.mic %>" media="(max-width: 600px)">
+						<source srcset="<%= imag.mediu %>" media="(max-width: 1000px)">
+						<img src="<%= imag.mare %>" alt="<%= imag.alt || imag.titlu %>" title="<%= imag.text_descriere %>">
+					</picture>
+					<figcaption><%= imag.titlu %>
+						<small>Foto: <a href="<%= imag.atribuire.sursa %>"><%= imag.atribuire.autor %></a>, <a href="<%= imag.atribuire.link_licenta || "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain" %>"><%= imag.atribuire.licenta %></a></small>
+					</figcaption>
+				</figure>
+			<% } -%>
+			</div>
+		</section>

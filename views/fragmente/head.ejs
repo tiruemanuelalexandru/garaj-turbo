@@ -17,11 +17,15 @@
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&amp;display=swap">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+	<!-- Bootstrap customizat; e primul, ca stilurile noastre sa il suprascrie -->
+	<link rel="stylesheet" href="/resurse/css/custom.css">
+	<script src="/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 	<!-- stilurile comune tuturor paginilor -->
 	<link rel="stylesheet" href="/resurse/css/general.css">
 	<link rel="stylesheet" href="/resurse/css/meniu.css">
 	<link rel="stylesheet" href="/resurse/css/linkuri.css">
 	<link rel="stylesheet" href="/resurse/css/link-top.css">
+	<link rel="stylesheet" href="/resurse/css/efecte.css">
 	<!-- stilurile doar pentru pagina curenta -->
 <% for (let stil of locals.stiluri || []) { %>    <link rel="stylesheet" href="/resurse/css/<%= stil %>.css">
 <% } %>    <link rel="stylesheet" href="/resurse/css/printare.css" media="print">

@@ -1,0 +1,77 @@
+#galerie-animata {
+	position: relative;
+	width: 600px;
+	height: 450px;
+	margin: auto;
+	border: 20px solid transparent;
+	border-image: url("/resurse/imagini/rama-dungi.png") 30 round;
+	background-color: var(--culoare-fundal);
+}
+#galerie-animata figure {
+	position: absolute;
+	inset: 0;
+	animation: schimba-imaginea 8s linear infinite;
+}
+#galerie-animata figure:nth-child(1) {
+	animation-delay: -8s;
+}
+#galerie-animata figure:nth-child(2) {
+	animation-delay: -4s;
+}
+#galerie-animata img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+#galerie-animata figcaption {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	padding: 0.3rem;
+	text-align: center;
+	background-color: var(--culoare-fundal);
+	opacity: 0.85;
+}
+#galerie-animata:hover figure {
+	animation-play-state: paused;
+}
+
+.doar-ecran-mare {
+	display: none;
+}
+
+@keyframes schimba-imaginea {
+	0%, 35% {
+		z-index: 2;
+		clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 50%, 100% 50%, 100% 100%, 0 100%);
+		opacity: 1;
+	}
+	50% {
+		z-index: 2;
+		clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 100% 100%, 100% 100%, 0 100%);
+		opacity: 1;
+	}
+	50.01%, 84.99% {
+		z-index: 0;
+		clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 100% 100%, 100% 100%, 0 100%);
+		opacity: 0.3;
+	}
+	85% {
+		z-index: 1;
+		clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 50%, 100% 50%, 100% 100%, 0 100%);
+		opacity: 0.3;
+	}
+	100% {
+		z-index: 1;
+		clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 50%, 100% 50%, 100% 100%, 0 100%);
+		opacity: 1;
+	}
+}
+@media screen and (max-width: 1000px) {
+	#galerie-animata {
+		display: none;
+	}
+	.doar-ecran-mare {
+		display: block;
+	}
+}

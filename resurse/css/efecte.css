@@ -1,0 +1,116 @@
+/* ===== linia cu steluta in mijloc ===== */
+hr {
+	position: relative;
+	height: 0.5rem;
+	margin: 2.5rem 0;
+	border: none;
+	border-radius: 0.25rem;
+	opacity: 1; /* Bootstrap pune 0.25 */
+	overflow: visible; /* altfel steluta e taiata */
+	background: linear-gradient(to right,
+		var(--culoare-text) 0%, var(--culoare-text) 44%,
+		transparent 44%, transparent 56%,
+		var(--culoare-text) 56%, var(--culoare-text) 100%);
+}
+
+hr::before {
+	content: "*";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	font-size: 4rem;
+	line-height: 1;
+	color: var(--culoare-baza);
+	transform: translate(-50%, -30%); /* semnul * e desenat in partea de sus a literei */
+}
+
+/* ===== duotone ===== */
+#duotone {
+	position: relative;
+	height: 18rem;
+	margin-top: var(--spatiu-grid);
+	border-radius: var(--raza);
+	overflow: hidden;
+	/* imaginea pastreaza doar luminozitatea, iar culoarea o ia de la gri: devine alb-negru */
+	background: url("/resurse/imagini/duotone-motor.jpg") center / cover gray;
+	background-blend-mode: luminosity;
+	isolation: isolate; /* amestecul se face doar cu fundalul acestui div */
+}
+
+#duotone::before, #duotone::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	transition: opacity 1s;
+}
+
+/* partile deschise devin portocalii, cele inchise albastre */
+#duotone::before {
+	background-color: var(--culoare-baza-vie);
+	mix-blend-mode: multiply;
+}
+
+#duotone::after {
+	background-color: var(--culoare-link);
+	mix-blend-mode: lighten;
+}
+
+#duotone:hover::before, #duotone:hover::after {
+	opacity: 0;
+}
+
+/* ===== text cu reflexie in dreapta ===== */
+.reflexie {
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+	width: fit-content;
+	margin: 2rem auto;
+	font-size: 1.6rem;
+	font-weight: bold;
+	color: var(--culoare-text);
+	transition: color 0.7s;
+}
+
+.reflexie span {
+	transform: skewY(-20deg);
+}
+
+/* dublura textului, luata din atributul data-text si oglindita fata de axa OY */
+.reflexie::after {
+	content: attr(data-text);
+	transform: skewY(20deg) scaleX(-1);
+}
+
+.reflexie:hover {
+	color: var(--culoare-baza);
+}
+
+/* ===== text pe coloane ===== */
+.coloane {
+	column-count: 2;
+	column-gap: 2rem;
+	column-rule: 0.15rem solid var(--culoare-baza);
+}
+
+.coloane p:first-child {
+	margin-top: 0;
+}
+
+/* ===== textul selectat ===== */
+::selection {
+	color: var(--culoare-fundal);
+	background-color: var(--culoare-baza);
+}
+
+@media screen and (max-width: 1000px) {
+	.coloane {
+		column-count: 1;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.reflexie {
+		font-size: 1.1rem;
+	}
+}

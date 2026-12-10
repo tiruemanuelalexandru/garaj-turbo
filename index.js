@@ -1,6 +1,8 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const sass = require("sass");
+const sharp = require("sharp");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -14,7 +16,11 @@ console.log("Folderul curent de lucru (process.cwd()):", process.cwd());
 
 // datele incarcate o singura data, la pornirea serverului
 const obGlobal = {
-	obErori: null
+	obErori: null,
+	obImagini: null,
+	folderScss: path.join(__dirname, "resurse", "scss"),
+	folderCss: path.join(__dirname, "resurse", "css"),
+	folderBackup: path.join(__dirname, "backup")
 };
 
 // folderele in care aplicatia genereaza fisiere
@@ -97,6 +103,109 @@ verificaErori();
 initErori();
 
 
+// ==================== galerii ====================
+
+// verifica fisierul cu imagini (bonus)
+function verificaImagini(ob) {
+	let folder = path.join(__dirname, ob.cale_galerie);
+	if (!fs.existsSync(folder))
+		return console.error("galerie.json: folderul din cale_galerie nu exista: " + folder);
+
+	for (let imag of ob.imagini)
+		if (!fs.existsSync(path.join(folder, imag.cale_fisier)))
+			console.error("galerie.json: lipseste imaginea " + imag.cale_fisier + " (titlu: " + imag.titlu + ")");
+}
+
+// citeste JSON-ul si calculeaza adresele celor 3 dimensiuni ale fiecarei imagini
+function initImagini() {
+	let ob = JSON.parse(fs.readFileSync(path.join(__dirname, "resurse", "json", "galerie.json"), "utf-8"));
+	verificaImagini(ob);
+
+	for (let imag of ob.imagini) {
+		let nume = path.parse(imag.cale_fisier).name;
+		imag.mare = path.posix.join(ob.cale_galerie, imag.cale_fisier);
+		imag.mediu = path.posix.join(ob.cale_galerie, "mediu", nume + ".webp");
+		imag.mic = path.posix.join(ob.cale_galerie, "mic", nume + ".webp");
+	}
+	obGlobal.obImagini = ob;
+}
+initImagini();
+
+// genereaza cu sharp variantele mediu si mic, daca nu exista deja
+async function genereazaImaginiMici(imagini) {
+	for (let imag of imagini)
+		for (let [cale, latime] of [[imag.mediu, 380], [imag.mic, 300]]) {
+			let caleNoua = path.join(__dirname, cale);
+			if (fs.existsSync(caleNoua))
+				continue;
+			fs.mkdirSync(path.dirname(caleNoua), { recursive: true });
+			await sharp(path.join(__dirname, imag.mare)).resize(latime).toFile(caleNoua);
+		}
+}
+
+// datele galeriei statice: doar imaginile lunii curente, cel mult 12
+async function dateGalerieStatica() {
+	let data = new Date(); // la prezentare: new Date("2026-07-15") arata luna iulie
+	let luna = data.toLocaleDateString("ro-RO", { month: "long" });
+	let imagini = obGlobal.obImagini.imagini.filter(imag => imag.luni.includes(luna)).slice(0, 12);
+	await genereazaImaginiMici(imagini);
+	return { luna: luna, imagini: imagini };
+}
+
+
+// ==================== compilare SCSS ====================
+
+// copiaza in backup css-ul vechi; numele primeste si momentul salvarii (bonus)
+function salveazaBackup(caleCss) {
+	if (!fs.existsSync(caleCss))
+		return;
+	let folder = path.join(obGlobal.folderBackup, "resurse", "css");
+	let nume = path.parse(caleCss).name + "_" + Date.now() + ".css";
+	try {
+		fs.mkdirSync(folder, { recursive: true });
+		fs.copyFileSync(caleCss, path.join(folder, nume));
+	} catch (eroare) {
+		console.error("Nu am putut salva backup-ul pentru " + caleCss + ": " + eroare.message);
+	}
+}
+
+// caile relative pornesc din folderScss, respectiv folderCss; fara caleCss se pastreaza numele fisierului scss
+function compileazaScss(caleScss, caleCss) {
+	if (!caleCss)
+		caleCss = path.parse(caleScss).name + ".css"; // merge si pentru nume cu puncte: stil.frumos.scss (bonus)
+
+	if (!path.isAbsolute(caleScss))
+		caleScss = path.join(obGlobal.folderScss, caleScss);
+	if (!path.isAbsolute(caleCss))
+		caleCss = path.join(obGlobal.folderCss, caleCss);
+
+	salveazaBackup(caleCss);
+	let rezultat = sass.compile(caleScss, {
+		quietDeps: true, // fara avertismentele din codul Bootstrap
+		silenceDeprecations: ["import"]
+	});
+	// pastram separatorul simplu si in CSS-ul compilat din Bootstrap
+	fs.writeFileSync(caleCss, rezultat.css.replaceAll(String.fromCodePoint(8212), "-"));
+}
+
+// la pornire compilam toate fisierele scss
+for (let fisier of fs.readdirSync(obGlobal.folderScss))
+	if (path.extname(fisier) == ".scss")
+		compileazaScss(fisier);
+
+// cat timp merge serverul, compilam fisierul modificat
+fs.watch(obGlobal.folderScss, function (eveniment, fisier) {
+	if (!fisier || path.extname(fisier) != ".scss" || !fs.existsSync(path.join(obGlobal.folderScss, fisier)))
+		return;
+	try {
+		compileazaScss(fisier);
+		console.log("Am compilat " + fisier);
+	} catch (eroare) { // o greseala in scss nu trebuie sa opreasca serverul
+		console.error("Eroare in " + fisier + ": " + eroare.message);
+	}
+});
+
+
 // ==================== cereri ====================
 
 // adrese mult prea lungi: 414 (bonus)
@@ -113,8 +222,27 @@ app.get("/favicon.ico", function (req, res) {
 	res.sendFile(path.join(__dirname, "resurse", "ico", "favicon.ico"));
 });
 
-app.get(["/", "/index", "/home"], function (req, res) {
-	res.render("pagini/index", { ip: req.ip });
+app.use("/bootstrap", express.static(path.join(__dirname, "node_modules", "bootstrap", "dist")));
+
+app.get(["/", "/index", "/home"], async function (req, res) {
+	let galerie = await dateGalerieStatica();
+	res.render("pagini/index", { ip: req.ip, luna: galerie.luna, imagini: galerie.imagini });
+});
+
+app.get("/galerie-statica", async function (req, res) {
+	res.render("pagini/galerie-statica", await dateGalerieStatica());
+});
+
+// numar aleator de imagini: 2, 4, 8 sau 16; css-ul se genereaza pentru numarul ales
+app.get("/galerie-animata", function (req, res) {
+	let nr = 2 ** (1 + Math.floor(Math.random() * 4));
+	let imagini = obGlobal.obImagini.imagini.filter((imag, indice) => indice % 2 == 0).slice(0, nr);
+
+	let scss = fs.readFileSync(path.join(obGlobal.folderScss, "galerie-animata.scss"), "utf-8");
+	let rezultat = sass.compileString("$nr-imagini: " + nr + ";\n" + scss);
+	fs.writeFileSync(path.join(obGlobal.folderCss, "galerie-animata-" + nr + ".css"), rezultat.css);
+
+	res.render("pagini/galerie-animata", { imagini: imagini });
 });
 
 // ruta generala: /despre randeaza views/pagini/despre.ejs; trebuie sa fie ultimul app.get

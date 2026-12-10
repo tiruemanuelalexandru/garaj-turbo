@@ -42,7 +42,22 @@ body {
 	box-sizing: border-box;
 }
 
+/* corectare Bootstrap: revenim la aspectul initial al acestor taguri */
+p {
+	margin: 1rem 0;
+}
+
+ul, ol, dl {
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+dt {
+	font-weight: normal;
+}
+
 h1, h2, h3 {
+	font-weight: bold;
 	line-height: 1.2;
 }
 
@@ -80,7 +95,7 @@ footer {
 	border-radius: var(--raza) var(--raza) 0 0;
 }
 
-main a {
+main a:where(:not(.btn)) {
 	color: var(--culoare-link);
 	overflow-wrap: break-word;
 }

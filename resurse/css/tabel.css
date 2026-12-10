@@ -9,6 +9,7 @@
 /* descrierea apare sub tabel */
 #tabel-program caption {
 	caption-side: bottom;
+	text-align: center;
 	color: var(--culoare-gri);
 	padding-top: 0.5rem;
 	font-size: 0.85rem;

@@ -4,228 +4,234 @@
 	<title>Garaj Turbo - piese tuning si service de tuning auto in Bucuresti</title>
 	<meta name="description" content="Garaj Turbo: piese tuning si service de tuning auto in Bucuresti. Turbine, suspensie reglabila, jante si remapare ECU, cu masurare pe stand.">
 	<meta name="keywords" content="tuning auto, piese tuning, turbina, suspensie reglabila, jante, remapare ECU, stand dinamometric">
-	<%- include("../fragmente/head", { stiluri: ["layout", "tabel", "taburi", "video"] }) %>
+	<%- include("../fragmente/head", { stiluri: ["layout", "tabel", "taburi", "video", "galerie-statica"] }) %>
 </head>
 <body id="inceput">
 	<%- include("../fragmente/header") %>
 
-	<main id="grid-pagina">
+	<main>
+		<div id="grid-pagina">
 
-		<!-- zona 1: prezentare -->
-		<section id="prezentare">
-			<hgroup>
-				<h2>Tuning auto facut pe masuratori</h2>
-				<p>Piese tuning si montaj in Bucuresti, din 2015</p>
-			</hgroup>
-			<figure>
-				<!-- browserul alege prima sursa potrivita latimii ecranului -->
-				<picture>
-					<source srcset="/resurse/imagini/prima-pagina/porsche-911-rwb-mic.jpg" media="(max-width: 600px)">
-					<source srcset="/resurse/imagini/prima-pagina/porsche-911-rwb-mediu.jpg" media="(max-width: 1000px)">
-					<img src="/resurse/imagini/prima-pagina/porsche-911-rwb-mare.jpg" alt="Porsche 911 alb, cu aripi latite si eleron mare, expus la un salon auto" title="Porsche 911 cu caroserie latita">
-				</picture>
-				<figcaption>Porsche 911 (964) cu pachet de caroserie latita: aripi, jante si eleron schimbate. <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_2_%27RWB%27_(964,_1993)_(55672142777).jpg">Charles</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
-			</figure>
-			<p>La <b>Garaj Turbo</b> vindem <b>piese tuning</b> si facem <b>tuning auto</b> complet: <b>turbina</b>, <b>suspensie reglabila</b>, <b>jante</b> si <b>remapare ECU</b>. Fiecare masina este masurata pe un <b>stand dinamometric</b> inainte si dupa lucrare, ca sa vezi exact ce ai castigat.</p>
-			<p><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Masuram puterea reala, nu promitem cifre. <i class="fa-solid fa-gear fa-spin" aria-hidden="true"></i> Atelierul lucreaza de luni pana sambata.</p>
-		</section>
-
-		<!-- zona 2: tabelul si videoclipurile -->
-		<div id="zona-2">
-			<section id="program">
-				<h2>Programul atelierului</h2>
-				<div class="container-tabel">
-					<!-- thead = antet, tbody = program, tfoot = totaluri -->
-					<table id="tabel-program">
-						<caption>Programul de lucru pe zile si servicii (ore)</caption>
-						<thead>
-							<tr>
-								<th>Ziua</th>
-								<th>Magazin piese</th>
-								<th>Montaj</th>
-								<th>Stand dinamometric</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td>Luni</td>
-								<td>9-18</td>
-								<td>9-17</td>
-								<td rowspan="2">inchis pentru calibrare</td>
-							</tr>
-							<tr>
-								<td>Marti</td>
-								<td>9-18</td>
-								<td>9-17</td>
-							</tr>
-							<tr>
-								<td>Miercuri</td>
-								<td>9-18</td>
-								<td>9-17</td>
-								<td>10-16</td>
-							</tr>
-							<tr>
-								<td>Joi</td>
-								<td>9-18</td>
-								<td>9-17</td>
-								<td>10-16</td>
-							</tr>
-							<tr>
-								<td>Vineri</td>
-								<td>9-18</td>
-								<td>9-15</td>
-								<td>10-14</td>
-							</tr>
-							<tr>
-								<td>Sambata</td>
-								<td>10-14</td>
-								<td colspan="2">doar cu programare</td>
-							</tr>
-						</tbody>
-						<tfoot>
-							<tr>
-								<td>Total pe saptamana</td>
-								<td>49 de ore</td>
-								<td>38 de ore</td>
-								<td>16 ore</td>
-							</tr>
-						</tfoot>
-					</table>
-				</div>
+			<!-- zona 1: prezentare -->
+			<section id="prezentare">
+				<hgroup>
+					<h2>Tuning auto facut pe masuratori</h2>
+					<p>Piese tuning si montaj in Bucuresti, din 2015</p>
+				</hgroup>
+				<figure>
+					<!-- browserul alege prima sursa potrivita latimii ecranului -->
+					<picture>
+						<source srcset="/resurse/imagini/prima-pagina/porsche-911-rwb-mic.jpg" media="(max-width: 600px)">
+						<source srcset="/resurse/imagini/prima-pagina/porsche-911-rwb-mediu.jpg" media="(max-width: 1000px)">
+						<img src="/resurse/imagini/prima-pagina/porsche-911-rwb-mare.jpg" alt="Porsche 911 alb, cu aripi latite si eleron mare, expus la un salon auto" title="Porsche 911 cu caroserie latita">
+					</picture>
+					<figcaption>Porsche 911 (964) cu pachet de caroserie latita: aripi, jante si eleron schimbate. <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_2_%27RWB%27_(964,_1993)_(55672142777).jpg">Charles</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
+				</figure>
+				<p>La <b>Garaj Turbo</b> vindem <b>piese tuning</b> si facem <b>tuning auto</b> complet: <b>turbina</b>, <b>suspensie reglabila</b>, <b>jante</b> si <b>remapare ECU</b>. Fiecare masina este masurata pe un <b>stand dinamometric</b> inainte si dupa lucrare, ca sa vezi exact ce ai castigat.</p>
+				<p><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Masuram puterea reala, nu promitem cifre. <i class="fa-solid fa-gear fa-spin" aria-hidden="true"></i> Atelierul lucreaza de luni pana sambata.</p>
 			</section>
 
-			<section id="video">
-				<h2>Videoclipuri explicative</h2>
-				<div class="container-iframe">
-					<!-- target-ul linkurilor este acelasi cu name-ul iframe-ului -->
-					<div class="taburi-iframe">
-						<a href="https://www.youtube.com/embed/6U6cn_m4-HM" target="ifr-video">Cum merge o turbina</a>
-						<a href="https://www.youtube.com/embed/xmr14nCivZA" target="ifr-video">Suspensie reglabila</a>
-						<a href="https://www.youtube.com/embed/pBW6Y_3OG_I" target="ifr-video">Etapele de tuning</a>
+			<!-- zona 2: tabelul si videoclipurile -->
+			<div id="zona-2">
+				<section id="program">
+					<h2>Programul atelierului</h2>
+					<div class="container-tabel">
+						<!-- thead = antet, tbody = program, tfoot = totaluri -->
+						<table id="tabel-program">
+							<caption>Programul de lucru pe zile si servicii (ore)</caption>
+							<thead>
+								<tr>
+									<th>Ziua</th>
+									<th>Magazin piese</th>
+									<th>Montaj</th>
+									<th>Stand dinamometric</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Luni</td>
+									<td>9-18</td>
+									<td>9-17</td>
+									<td rowspan="2">inchis pentru calibrare</td>
+								</tr>
+								<tr>
+									<td>Marti</td>
+									<td>9-18</td>
+									<td>9-17</td>
+								</tr>
+								<tr>
+									<td>Miercuri</td>
+									<td>9-18</td>
+									<td>9-17</td>
+									<td>10-16</td>
+								</tr>
+								<tr>
+									<td>Joi</td>
+									<td>9-18</td>
+									<td>9-17</td>
+									<td>10-16</td>
+								</tr>
+								<tr>
+									<td>Vineri</td>
+									<td>9-18</td>
+									<td>9-15</td>
+									<td>10-14</td>
+								</tr>
+								<tr>
+									<td>Sambata</td>
+									<td>10-14</td>
+									<td colspan="2">doar cu programare</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<td>Total pe saptamana</td>
+									<td>49 de ore</td>
+									<td>38 de ore</td>
+									<td>16 ore</td>
+								</tr>
+							</tfoot>
+						</table>
 					</div>
-					<iframe name="ifr-video" title="Videoclip despre tuning auto" src="https://www.youtube.com/embed/6U6cn_m4-HM" allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
-				</div>
+				</section>
+
+				<section id="video">
+					<h2>Videoclipuri explicative</h2>
+					<div class="container-iframe">
+						<!-- target-ul linkurilor este acelasi cu name-ul iframe-ului -->
+						<div class="taburi-iframe">
+							<a href="https://www.youtube.com/embed/6U6cn_m4-HM" target="ifr-video">Cum merge o turbina</a>
+							<a href="https://www.youtube.com/embed/xmr14nCivZA" target="ifr-video">Suspensie reglabila</a>
+							<a href="https://www.youtube.com/embed/pBW6Y_3OG_I" target="ifr-video">Etapele de tuning</a>
+						</div>
+						<iframe name="ifr-video" title="Videoclip despre tuning auto" src="https://www.youtube.com/embed/6U6cn_m4-HM" allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+					</div>
+				</section>
+			</div>
+
+			<!-- zona 8: continutul principal -->
+			<section id="service">
+				<h2>Service si tuning</h2>
+
+				<article id="remapare">
+					<h3>Remapare ECU</h3>
+					<p><abbr title="Engine Control Unit">ECU</abbr> este calculatorul motorului. Prin <dfn>remapare</dfn>, adica rescrierea hartilor dupa care calculatorul dozeaza combustibilul si presiunea turbo, motorul da mai multa putere fara piese noi.</p>
+					<p><strong>Nu facem remapare la masini cu martorul de motor aprins!</strong> Mai intai reparam defectul.</p>
+					<p>Puterea se calculeaza din cuplu si turatie:</p>
+					<!-- puterea in kW: cuplul inmultit cu turatia, impartit la 9549 -->
+					<math display="block">
+						<mi>P</mi>
+						<mo>=</mo>
+						<mfrac>
+							<mrow><mi>M</mi><mo>&sdot;</mo><mi>n</mi></mrow>
+							<mn>9549</mn>
+						</mfrac>
+					</math>
+					<p>unde P este puterea in kW, M cuplul in N·m, iar n turatia in rotatii pe minut.</p>
+				</article>
+
+				<article id="turbina">
+					<h3>Turbina</h3>
+					<a href="/resurse/imagini/prima-pagina/turbina-mare.jpg" title="Vezi turbina la dimensiune mare">
+						<img src="/resurse/imagini/prima-pagina/turbina-mica.jpg" alt="Turbina auto demontata, cu galerie de evacuare">
+					</a> <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Turbocharger_3.jpg">Tiia Monto</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+					<p>O <b>turbina</b> mai mare aduce putere la turatii inalte, dar creste si <i lang="en">turbo lag</i>-ul, adica intarzierea cu care apare presiunea. De aceea alegem turbina dupa cum folosesti masina, nu dupa catalog.</p>
+					<p>Despre intarzierea turbinei poti citi aici: <a href="https://en.wikipedia.org/wiki/Turbocharger#Turbo_lag_and_boost_threshold">https://<wbr>en.wikipedia.org/<wbr>wiki/<wbr>Turbocharger<wbr>#Turbo_lag<wbr>_and<wbr>_boost<wbr>_threshold</a>.</p>
+				</article>
+
+				<article id="suspensie">
+					<h3>Suspensie si jante</h3>
+					<dl>
+						<dt>Suspensie reglabila</dt>
+						<dd>amortizoare cu filet (<i lang="en">coilovers</i>), la care se regleaza inaltimea si duritatea</dd>
+						<dt>Jante</dt>
+						<dd>jante din aliaj, mai usoare decat cele de serie, montate si echilibrate la noi</dd>
+					</dl>
+					<p>Montajul pentru o <b>suspensie reglabila</b> costa <s>900 de lei</s> <ins>750 de lei</ins> pana la finalul lunii.</p>
+					<p>Regulile pentru masini modificate le gasesti pe <a href="https://www.rarom.ro" target="_blank" rel="noopener">site-ul Registrului Auto Roman</a>.</p>
+				</article>
+
+				<article id="film">
+					<h3>Cum lucram, pe scurt</h3>
+					<video controls preload="none" poster="/resurse/video/atelier-poster.jpg">
+						<source src="/resurse/video/atelier.mp4" type="video/mp4">
+						<source src="/resurse/video/atelier.webm" type="video/webm">
+						<track src="/resurse/video/subtitrari/atelier-ro.vtt" kind="subtitles" srclang="ro" label="Romana" default>
+						<track src="/resurse/video/subtitrari/atelier-en.vtt" kind="subtitles" srclang="en" label="English">
+						Browserul tau nu poate afisa videoclipul.
+					</video>
+				</article>
+			</section>
+
+			<!-- zona 5: utilizatori online si intrebari -->
+			<div id="zona-5">
+				<section id="utilizatori-online">
+					<h2>Utilizatori online</h2>
+					<p>Pagina este publica si poate fi consultata fara autentificare.</p>
+				</section>
+
+				<section id="intrebari">
+					<h2>Intrebari frecvente</h2>
+					<!-- summary ramane vizibil; raspunsul se deschide la apasare -->
+					<details>
+						<summary>Pierd garantia masinii daca fac tuning?</summary>
+						<p>Se poate, pentru piesele afectate de modificare. Intreaba inainte reprezentanta de la care ai masina.</p>
+					</details>
+					<details>
+						<summary>Cat dureaza o remapare ECU?</summary>
+						<p>Cam trei ore, cu tot cu cele doua masuratori pe un stand dinamometric.</p>
+					</details>
+					<details>
+						<summary>Pot aduce piese cumparate din alta parte?</summary>
+						<p>Da, le montam, dar garantia pentru piesa o da magazinul de unde ai luat-o.</p>
+					</details>
+				</section>
+			</div>
+
+			<!-- zona 6: date despre utilizator si pareri -->
+			<div id="zona-6">
+				<section id="date-utilizator">
+					<h2>Datele tale</h2>
+					<p>Adresa ta IP: <%= ip %></p>
+				</section>
+
+				<section id="pareri">
+					<h2>Pareri si locuri libere</h2>
+					<p>Nota clientilor: <meter min="0" max="10" low="5" high="8" optimum="10" value="9.2">9,2 din 10</meter> 9,2 din 10</p>
+					<p>Locuri ramase la atelierul de sambata: <meter min="0" max="20" low="6" high="15" optimum="20" value="4">4 din 20</meter> 4 din 20</p>
+					<blockquote>
+						<p>Am venit pentru jante si am plecat cu lista completa a ce trebuia reparat inainte. Mi-a placut ca nu au incercat sa-mi vanda nimic in plus.</p>
+					</blockquote>
+					<p><a href="/resurse/ico/web-app-manifest-512x512.png" download="sigla-garaj-turbo.png">Descarca sigla Garaj Turbo</a> pentru un autocolant.</p>
+				</section>
+			</div>
+
+			<!-- zona 4: anunturi -->
+			<section id="evenimente">
+				<h2>Evenimente</h2>
+				<ul>
+					<li><time datetime="2026-12-12T10:00">12 decembrie, ora 10</time>, <b>Ziua standului deschis</b> - masuram gratuit puterea pentru primele 10 masini.</li>
+					<li><time datetime="2026-12-19T11:00">19 decembrie, ora 11</time>, <b>Atelier de jante</b> - iti aratam cum se verifica o janta indoita.</li>
+					<li><time datetime="2027-01-16T12:30">16 ianuarie, ora 12:30</time>, <b>Intalnirea clientilor</b> - venim cu masinile si stam la povesti.</li>
+				</ul>
+			</section>
+
+			<!-- zona 3: calendar -->
+			<section id="calendar">
+				<h2>Calendar</h2>
+				<p>Evenimentele au loc sambata, la atelier. Participarea e gratuita, dar locurile sunt limitate, asa ca suna inainte.</p>
+			</section>
+
+			<!-- zona 7: date despre site -->
+			<section id="date-site">
+				<h2>Despre site</h2>
+				<p>Site facut cu Node.js, Express, EJS, SASS si Bootstrap.</p>
 			</section>
 		</div>
 
-		<!-- zona 8: continutul principal -->
-		<section id="service">
-			<h2>Service si tuning</h2>
+		<hr>
 
-			<article id="remapare">
-				<h3>Remapare ECU</h3>
-				<p><abbr title="Engine Control Unit">ECU</abbr> este calculatorul motorului. Prin <dfn>remapare</dfn>, adica rescrierea hartilor dupa care calculatorul dozeaza combustibilul si presiunea turbo, motorul da mai multa putere fara piese noi.</p>
-				<p><strong>Nu facem remapare la masini cu martorul de motor aprins!</strong> Mai intai reparam defectul.</p>
-				<p>Puterea se calculeaza din cuplu si turatie:</p>
-				<!-- puterea in kW: cuplul inmultit cu turatia, impartit la 9549 -->
-				<math display="block">
-					<mi>P</mi>
-					<mo>=</mo>
-					<mfrac>
-						<mrow><mi>M</mi><mo>&sdot;</mo><mi>n</mi></mrow>
-						<mn>9549</mn>
-					</mfrac>
-				</math>
-				<p>unde P este puterea in kW, M cuplul in N·m, iar n turatia in rotatii pe minut.</p>
-			</article>
-
-			<article id="turbina">
-				<h3>Turbina</h3>
-				<a href="/resurse/imagini/prima-pagina/turbina-mare.jpg" title="Vezi turbina la dimensiune mare">
-					<img src="/resurse/imagini/prima-pagina/turbina-mica.jpg" alt="Turbina auto demontata, cu galerie de evacuare">
-				</a> <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Turbocharger_3.jpg">Tiia Monto</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-				<p>O <b>turbina</b> mai mare aduce putere la turatii inalte, dar creste si <i lang="en">turbo lag</i>-ul, adica intarzierea cu care apare presiunea. De aceea alegem turbina dupa cum folosesti masina, nu dupa catalog.</p>
-				<p>Despre intarzierea turbinei poti citi aici: <a href="https://en.wikipedia.org/wiki/Turbocharger#Turbo_lag_and_boost_threshold">https://<wbr>en.wikipedia.org/<wbr>wiki/<wbr>Turbocharger<wbr>#Turbo_lag<wbr>_and<wbr>_boost<wbr>_threshold</a>.</p>
-			</article>
-
-			<article id="suspensie">
-				<h3>Suspensie si jante</h3>
-				<dl>
-					<dt>Suspensie reglabila</dt>
-					<dd>amortizoare cu filet (<i lang="en">coilovers</i>), la care se regleaza inaltimea si duritatea</dd>
-					<dt>Jante</dt>
-					<dd>jante din aliaj, mai usoare decat cele de serie, montate si echilibrate la noi</dd>
-				</dl>
-				<p>Montajul pentru o <b>suspensie reglabila</b> costa <s>900 de lei</s> <ins>750 de lei</ins> pana la finalul lunii.</p>
-				<p>Regulile pentru masini modificate le gasesti pe <a href="https://www.rarom.ro" target="_blank" rel="noopener">site-ul Registrului Auto Roman</a>.</p>
-			</article>
-
-			<article id="film">
-				<h3>Cum lucram, pe scurt</h3>
-				<video controls preload="none" poster="/resurse/video/atelier-poster.jpg">
-					<source src="/resurse/video/atelier.mp4" type="video/mp4">
-					<source src="/resurse/video/atelier.webm" type="video/webm">
-					<track src="/resurse/video/subtitrari/atelier-ro.vtt" kind="subtitles" srclang="ro" label="Romana" default>
-					<track src="/resurse/video/subtitrari/atelier-en.vtt" kind="subtitles" srclang="en" label="English">
-					Browserul tau nu poate afisa videoclipul.
-				</video>
-			</article>
-		</section>
-
-		<!-- zona 5: utilizatori online si intrebari -->
-		<div id="zona-5">
-			<section id="utilizatori-online">
-				<h2>Utilizatori online</h2>
-				<p>Pagina este publica si poate fi consultata fara autentificare.</p>
-			</section>
-
-			<section id="intrebari">
-				<h2>Intrebari frecvente</h2>
-				<!-- summary ramane vizibil; raspunsul se deschide la apasare -->
-				<details>
-					<summary>Pierd garantia masinii daca fac tuning?</summary>
-					<p>Se poate, pentru piesele afectate de modificare. Intreaba inainte reprezentanta de la care ai masina.</p>
-				</details>
-				<details>
-					<summary>Cat dureaza o remapare ECU?</summary>
-					<p>Cam trei ore, cu tot cu cele doua masuratori pe un stand dinamometric.</p>
-				</details>
-				<details>
-					<summary>Pot aduce piese cumparate din alta parte?</summary>
-					<p>Da, le montam, dar garantia pentru piesa o da magazinul de unde ai luat-o.</p>
-				</details>
-			</section>
-		</div>
-
-		<!-- zona 6: date despre utilizator si pareri -->
-		<div id="zona-6">
-			<section id="date-utilizator">
-				<h2>Datele tale</h2>
-				<p>Adresa ta IP: <%= ip %></p>
-			</section>
-
-			<section id="pareri">
-				<h2>Pareri si locuri libere</h2>
-				<p>Nota clientilor: <meter min="0" max="10" low="5" high="8" optimum="10" value="9.2">9,2 din 10</meter> 9,2 din 10</p>
-				<p>Locuri ramase la atelierul de sambata: <meter min="0" max="20" low="6" high="15" optimum="20" value="4">4 din 20</meter> 4 din 20</p>
-				<blockquote>
-					<p>Am venit pentru jante si am plecat cu lista completa a ce trebuia reparat inainte. Mi-a placut ca nu au incercat sa-mi vanda nimic in plus.</p>
-				</blockquote>
-				<p><a href="/resurse/ico/web-app-manifest-512x512.png" download="sigla-garaj-turbo.png">Descarca sigla Garaj Turbo</a> pentru un autocolant.</p>
-			</section>
-		</div>
-
-		<!-- zona 4: anunturi -->
-		<section id="evenimente">
-			<h2>Evenimente</h2>
-			<ul>
-				<li><time datetime="2026-12-12T10:00">12 decembrie, ora 10</time>, <b>Ziua standului deschis</b> - masuram gratuit puterea pentru primele 10 masini.</li>
-				<li><time datetime="2026-12-19T11:00">19 decembrie, ora 11</time>, <b>Atelier de jante</b> - iti aratam cum se verifica o janta indoita.</li>
-				<li><time datetime="2027-01-16T12:30">16 ianuarie, ora 12:30</time>, <b>Intalnirea clientilor</b> - venim cu masinile si stam la povesti.</li>
-			</ul>
-		</section>
-
-		<!-- zona 3: calendar -->
-		<section id="calendar">
-			<h2>Calendar</h2>
-			<p>Evenimentele au loc sambata, la atelier. Participarea e gratuita, dar locurile sunt limitate, asa ca suna inainte.</p>
-		</section>
-
-		<!-- zona 7: date despre site -->
-		<section id="date-site">
-			<h2>Despre site</h2>
-			<p>Site facut cu Node.js, Express, EJS si SASS.</p>
-		</section>
+		<%- include("../fragmente/galerie-statica") %>
 	</main>
 
 	<%- include("../fragmente/footer") %>

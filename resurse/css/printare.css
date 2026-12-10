@@ -26,7 +26,7 @@ body {
 }
 
 /* meniul, linkul spre inceput, elementele media si ce depinde de ele */
-nav, #link-top, figure, img, iframe, video, audio, #turbina small, #video, #film {
+nav, #link-top, figure, img, iframe, video, audio, #turbina small, #video, #film, #galerie, #galerie-animata, #duotone, hr {
 	display: none !important; /* are prioritate fata de selectorii cu id din celelalte fisiere */
 }
 
@@ -74,7 +74,7 @@ h2, h3 {
 }
 
 /* linkurile arata ca textul normal */
-main a, footer a, main a:visited, footer a:visited {
+main a, main .btn, footer a, main a:visited, footer a:visited {
 	color: inherit;
 	text-decoration: none;
 }

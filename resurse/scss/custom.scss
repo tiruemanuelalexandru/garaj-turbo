@@ -1,0 +1,47 @@
+// Bootstrap customizat cu schema cromatica a site-ului.
+// Valorile din "with" inlocuiesc valorile implicite (!default) din Bootstrap.
+@use "../../node_modules/bootstrap/scss/bootstrap" with (
+	// temele: fundal pentru butoane, carduri, alerte
+	$primary: #e8590c,
+	$secondary: #0b5f8f,
+	$dark: #123047,
+	$light: #dcebf4,
+
+	// culori de text
+	$body-color: #123047,
+	$link-color: #0b5f8f,
+	$min-contrast-ratio: 3, // textul de pe butonul portocaliu ramane alb
+
+	// dimensiunile ecranelor, la fel ca in restul site-ului
+	$grid-breakpoints: (
+		xs: 0,
+		sm: 400px,
+		md: 601px,
+		lg: 1001px,
+		xl: 1200px,
+		xxl: 1400px
+	),
+	$container-max-widths: (
+		sm: 380px,
+		md: 580px,
+		lg: 980px,
+		xl: 1140px,
+		xxl: 1320px
+	),
+
+	// raza si grosimea bordurilor
+	$border-radius: 0.6rem,
+	$border-radius-sm: 0.4rem,
+	$border-radius-lg: 0.8rem,
+	$border-width: 2px,
+
+	// headinguri si font
+	$h1-font-size: 2.2rem,
+	$h2-font-size: 1.5rem,
+	$h3-font-size: 1.2rem,
+	$font-family-base: '"Exo 2", sans-serif',
+
+	// in plus
+	$btn-font-weight: 700,
+	$card-cap-bg: #ffd9c2
+);

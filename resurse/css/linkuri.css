@@ -1,5 +1,6 @@
 /* linkuri vizitate */
-main a:visited {
+/* :where nu schimba specificitatea; butoanele Bootstrap (.btn) raman cu stilul lor */
+main a:where(:not(.btn)):visited {
 	color: var(--culoare-vizitat);
 }
 
@@ -20,7 +21,7 @@ a[href^="http"]:hover::before {
 }
 
 /* pata de culoare din spatele linkului: are dimensiunea 0 si creste la hover */
-main a {
+main a:where(:not(.btn)) {
 	background-image: radial-gradient(var(--culoare-baza-vie) 0%, var(--culoare-baza-vie) 40%, transparent 80%, transparent 100%);
 	background-repeat: no-repeat;
 	background-position: center;
@@ -29,11 +30,11 @@ main a {
 	transition: background-size 0.5s;
 }
 
-main a:hover {
+main a:where(:not(.btn)):hover {
 	background-size: 100% 100%;
 }
 
 /* bordura apare cat timp tinem apasat pe link */
-main a:active {
+main a:where(:not(.btn)):active {
 	border-color: var(--culoare-text);
 }

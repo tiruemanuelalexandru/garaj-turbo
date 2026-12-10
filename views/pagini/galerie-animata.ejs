@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - galerie animata cu masini modificate</title>
+	<meta name="description" content="Galerie animata Garaj Turbo, cu un numar aleator de poze tuning la fiecare vizita.">
+	<meta name="keywords" content="masini modificate, poze tuning, jante, motor turbo">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "galerie-animata-" + imagini.length] }) %>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section>
+			<h2>Galerie animata</h2>
+			<p>Acum sunt <%= imagini.length %> imagini. Tine cursorul pe galerie ca sa o opresti.</p>
+			<p class="doar-ecran-mare">Galeria animata se vede doar pe ecran mare. Pe ecranul tau poti vedea <a href="/galerie-statica">galeria statica</a>.</p>
+			<div id="galerie-animata">
+			<% for (let imag of imagini) { -%>
+				<figure>
+					<img src="<%= imag.mare %>" alt="<%= imag.alt || imag.titlu %>">
+					<figcaption><%= imag.titlu %><br><small>Foto: <a href="<%= imag.atribuire.sursa %>"><%= imag.atribuire.autor %></a>, <a href="<%= imag.atribuire.link_licenta || "https://commons.wikimedia.org/wiki/Commons:Licensing#Material_in_the_public_domain" %>"><%= imag.atribuire.licenta %></a></small></figcaption>
+				</figure>
+			<% } -%>
+			</div>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

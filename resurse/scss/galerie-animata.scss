@@ -1,0 +1,102 @@
+// Serverul pune in fata fisierului o linie cu numarul real de imagini; 2 e doar valoarea implicita.
+$nr-imagini: 2 !default;
+$timp-imagine: 4s;                   // cat sta o imagine, cu tot cu tranzitie
+$parte: calc(100% / $nr-imagini);    // cat reprezinta o imagine din animatie
+$tranzitie: $parte * 0.3;            // ultimele 30% din timpul imaginii sunt tranzitia
+
+$intreaga: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 50%, 100% 50%, 100% 100%, 0 100%);
+$decupata: polygon(0 0, 100% 0, 100% 0, 0 0, 0 100%, 100% 100%, 100% 100%, 0 100%);
+
+#galerie-animata {
+	position: relative;
+	width: 600px;
+	height: 450px;
+	margin: auto;
+	border: 20px solid transparent;
+	border-image: url("/resurse/imagini/rama-dungi.png") 30 round;
+	background-color: var(--culoare-fundal);
+
+	figure {
+		position: absolute;
+		inset: 0;
+		animation: schimba-imaginea ($timp-imagine * $nr-imagini) linear infinite;
+
+		// toate imaginile au aceeasi animatie, dar fiecare porneste cu o imagine mai tarziu
+		@for $i from 1 through $nr-imagini {
+			&:nth-child(#{$i}) {
+				animation-delay: $timp-imagine * ($i - 1 - $nr-imagini);
+			}
+		}
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	figcaption {
+		position: absolute;
+		bottom: 0;
+		width: 100%;
+		padding: 0.3rem;
+		text-align: center;
+		background-color: var(--culoare-fundal);
+		opacity: 0.85;
+	}
+
+	&:hover figure {
+		animation-play-state: paused;
+	}
+}
+
+.doar-ecran-mare {
+	display: none;
+}
+
+@keyframes schimba-imaginea {
+	// imaginea curenta: deasupra, intreaga
+	0%, #{$parte - $tranzitie} {
+		z-index: 2;
+		clip-path: $intreaga;
+		opacity: 1;
+	}
+
+	// se decupeaza din centru spre marginile de sus si de jos
+	#{$parte} {
+		z-index: 2;
+		clip-path: $decupata;
+		opacity: 1;
+	}
+
+	// ascunsa, isi asteapta randul
+	#{$parte + 0.01%}, #{99.99% - $tranzitie} {
+		z-index: 0;
+		clip-path: $decupata;
+		opacity: 0.3;
+	}
+
+	// urmatoarea imagine: dedesubt, intreaga, se vede prin decupaj
+	#{100% - $tranzitie} {
+		z-index: 1;
+		clip-path: $intreaga;
+		opacity: 0.3;
+	}
+
+	100% {
+		z-index: 1;
+		clip-path: $intreaga;
+		opacity: 1;
+	}
+}
+
+// galeria animata nu se afiseaza pe ecran mediu si mic
+@media screen and (max-width: 1000px) {
+	#galerie-animata {
+		display: none;
+	}
+
+	.doar-ecran-mare {
+		display: block;
+	}
+}

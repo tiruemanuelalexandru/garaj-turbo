@@ -1,0 +1,606 @@
+{
+	"cale_galerie": "/resurse/imagini/galerie",
+	"imagini": [
+		{
+			"cale_fisier": "porsche-911-rwb.jpg",
+			"titlu": "Porsche 911 RWB",
+			"alt": "Porsche 911 cu aripi latite, vazut din spate",
+			"text_descriere": "Aripi latite, jante si eleron schimbate",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Charles",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_2_%27RWB%27_(964,_1993)_(55672142777).jpg"
+			}
+		},
+		{
+			"cale_fisier": "golf-4-gti.jpg",
+			"titlu": "VW Golf 4 GTI",
+			"alt": "Golf 4 GTI inchis la culoare, la un salon auto",
+			"text_descriere": "Un clasic al tuningului cu buget mic",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Charles from Port Chester, New York",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_IV_GTI_(2002)_(55083147451).jpg"
+			}
+		},
+		{
+			"cale_fisier": "golf-gti-2021.jpg",
+			"titlu": "VW Golf 8 GTI",
+			"alt": "Golf 8 GTI gri, parcat pe strada",
+			"text_descriere": "Jante negre si grila cu linie rosie",
+			"luni": [
+				"martie",
+				"mai",
+				"august",
+				"octombrie"
+			],
+			"atribuire": {
+				"autor": "Bread57",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:2021_Volkswagen_Golf_GTI.jpg"
+			}
+		},
+		{
+			"cale_fisier": "motor-bmw-alpina.jpg",
+			"titlu": "Motor BMW Alpina B5",
+			"alt": "Compartimentul motor al unui BMW Alpina B5",
+			"text_descriere": "Motor V8 cu compresor mecanic",
+			"luni": [
+				"februarie",
+				"mai",
+				"iulie",
+				"octombrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Magnus Bäck",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:BMW_Alpina_B5_E60_(2005)_engine_bay_(resized).jpg"
+			}
+		},
+		{
+			"cale_fisier": "rx7-clasic.jpg",
+			"titlu": "Mazda Savanna RX-7",
+			"alt": "Mazda RX-7 verde, prima generatie",
+			"text_descriere": "Prima generatie, cu motor rotativ",
+			"luni": [
+				"februarie",
+				"aprilie",
+				"iulie",
+				"septembrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:1978_Mazda_Savanna_RX-7.jpg"
+			}
+		},
+		{
+			"cale_fisier": "janta-bmw-alpina.jpg",
+			"titlu": "Janta Alpina",
+			"alt": "Janta Alpina cu multe spite subtiri",
+			"text_descriere": "Spite subtiri, specifice marcii Alpina",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Magnus Bäck",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:BMW_Alpina_alloy_wheel.jpg"
+			}
+		},
+		{
+			"cale_fisier": "civic-type-r.jpg",
+			"titlu": "Honda Civic Type R",
+			"alt": "Honda Civic Type R galben, vazut din fata",
+			"text_descriere": "Editie limitata, galbena",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Calreyn88",
+				"licenta": "CC BY 4.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/4.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Honda_Civic_Type_R_limited_Edition_2019.jpg"
+			}
+		},
+		{
+			"cale_fisier": "skyline-gtr.jpg",
+			"titlu": "Nissan Skyline GT-R",
+			"alt": "Nissan Skyline GT-R alb, parcat",
+			"text_descriere": "Modelul R32, foarte cautat pentru tuning",
+			"luni": [
+				"martie",
+				"mai",
+				"august",
+				"octombrie"
+			],
+			"atribuire": {
+				"autor": "User3204",
+				"licenta": "CC BY 4.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/4.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:1991_Nissan_Skyline_GT-R.jpeg"
+			}
+		},
+		{
+			"cale_fisier": "bmw-m3-e46.jpg",
+			"titlu": "BMW M3 E46",
+			"alt": "BMW M3 alb cu dungi colorate, la raliu",
+			"text_descriere": "Pregatit pentru raliu, in culorile BMW M",
+			"luni": [
+				"februarie",
+				"mai",
+				"iulie",
+				"octombrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Yu Chu Chin",
+				"licenta": "CC BY 4.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/4.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:BMW_M3_(E46)_at_the_2025_Shannons_Adelaide_Rally_(028A4479).jpg"
+			}
+		},
+		{
+			"cale_fisier": "motor-audi-v.jpg",
+			"titlu": "Motor Audi V",
+			"alt": "Motor Audi in V, expus la muzeu",
+			"text_descriere": "Motor in V, scos din masina",
+			"luni": [
+				"februarie",
+				"aprilie",
+				"iulie",
+				"septembrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Wilfredo Rodríguez (Wilfredor)",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Audi_V_engine,_Deutsches_Museum.jpg"
+			}
+		},
+		{
+			"cale_fisier": "barracuda-tuning.jpg",
+			"titlu": "Plymouth Barracuda",
+			"alt": "Plymouth Barracuda verde, cu motorul la vedere",
+			"text_descriere": "Motorul iese prin capota",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Bull-Doser",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Tuned_Plymouth_Barracuda_(Ottawa_Classic_%26_Custom_Car_Show_%2713).jpg"
+			}
+		},
+		{
+			"cale_fisier": "golf-3-gti.jpg",
+			"titlu": "VW Golf 3 GTI",
+			"alt": "Golf 3 GTI negru, vazut din spate",
+			"text_descriere": "GTI din anii '90",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Charles from Port Chester, New York",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_III_GTI_(1996)_(55082249962).jpg"
+			}
+		},
+		{
+			"cale_fisier": "pagani-zonda.jpg",
+			"titlu": "Pagani Zonda",
+			"alt": "Pagani Zonda neagra, cu capotele ridicate",
+			"text_descriere": "Caroserie din fibra de carbon",
+			"luni": [
+				"martie",
+				"mai",
+				"august",
+				"octombrie"
+			],
+			"atribuire": {
+				"autor": "Charles",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Pagani_Zonda_S_7.3_%27Nero%27_(2003)_(55673934941).jpg"
+			}
+		},
+		{
+			"cale_fisier": "impreza-wrx-sti.jpg",
+			"titlu": "Subaru Impreza WRX STi",
+			"alt": "Subaru Impreza argintie, din 1994",
+			"text_descriere": "Tractiune integrala si motor turbo",
+			"luni": [
+				"februarie",
+				"mai",
+				"iulie",
+				"octombrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:1994_Subaru_Impreza_WRX_STi.jpg"
+			}
+		},
+		{
+			"cale_fisier": "roata-mclaren-540c.jpg",
+			"titlu": "Roata McLaren 540C",
+			"alt": "Roata McLaren cu etrier portocaliu",
+			"text_descriere": "Janta usoara si etrier portocaliu",
+			"luni": [
+				"februarie",
+				"aprilie",
+				"iulie",
+				"septembrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Aos.1905",
+				"licenta": "CC BY 4.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/4.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:McLaren_540C_(right_rear_wheel)_at_14th_Ibaraki_Vintage_Car_Show.jpg"
+			}
+		},
+		{
+			"cale_fisier": "lancer-evo-10.jpg",
+			"titlu": "Mitsubishi Lancer Evo X",
+			"alt": "Mitsubishi Lancer Evo X gri, parcat",
+			"text_descriere": "Ultima generatie Evolution",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "IFCAR",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_EVO_X.jpg"
+			}
+		},
+		{
+			"cale_fisier": "porsche-911-turbo.jpg",
+			"titlu": "Porsche 911 Turbo",
+			"alt": "Porsche 911 Turbo albastru, din 1986",
+			"text_descriere": "Eleronul mare al anilor '80",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Charles",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Porsche_911_Turbo_(1986)_(55672752370).jpg"
+			}
+		},
+		{
+			"cale_fisier": "motor-rx7.jpg",
+			"titlu": "Motor Mazda RX-7",
+			"alt": "Compartimentul motor al unei Mazda RX-7",
+			"text_descriere": "Motor rotativ cu doua turbine",
+			"luni": [
+				"martie",
+				"mai",
+				"august",
+				"octombrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:2000-2003_Mazda_RX-7_engine.jpg"
+			}
+		},
+		{
+			"cale_fisier": "rx7-group-b.jpg",
+			"titlu": "Mazda RX-7 Group B",
+			"alt": "Mazda RX-7 alba cu albastru, pregatita de raliu",
+			"text_descriere": "Construita pentru raliuri, grupa B",
+			"luni": [
+				"februarie",
+				"mai",
+				"iulie",
+				"octombrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:1983_Mazda_RX-7_Group_B.jpg"
+			}
+		},
+		{
+			"cale_fisier": "celica-curse.jpg",
+			"titlu": "Toyota Celica de curse",
+			"alt": "Toyota Celica alba de curse, cu numarul 8",
+			"text_descriere": "Masina de circuit din 1982",
+			"luni": [
+				"februarie",
+				"aprilie",
+				"iulie",
+				"septembrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Charles",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Toyota_Celica_GT_Race_Car_(1982)_(55671660475).jpg"
+			}
+		},
+		{
+			"cale_fisier": "motor-corvette-carbon.jpg",
+			"titlu": "Motor Corvette",
+			"alt": "Compartiment motor de Corvette, cu piese din carbon",
+			"text_descriere": "Capace din fibra de carbon",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "emilydickinsonridesabmx from Fort Hamilton Brooklyn, New York, USA",
+				"licenta": "CC BY 2.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/2.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Lots_of_Carbon_Fiber_in_this_Corvette_Engine_Bay_(5049453782).jpg"
+			}
+		},
+		{
+			"cale_fisier": "janta-jaguar-dynamic.jpg",
+			"titlu": "Janta cu 7 spite",
+			"alt": "Janta cu sapte spite, pe o masina rosie",
+			"text_descriere": "Janta de 18 inch",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Magnus Bäck",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Jaguar_XJ_Dynamic_(8x18%22)_alloy_wheel_(2).jpg"
+			}
+		},
+		{
+			"cale_fisier": "lancer-evo-3.jpg",
+			"titlu": "Mitsubishi Lancer Evo III",
+			"alt": "Mitsubishi Lancer Evo III de raliu",
+			"text_descriere": "Castigatoare la raliul Australiei in 1995",
+			"luni": [
+				"martie",
+				"mai",
+				"august",
+				"octombrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:1995_Mitsubishi_Lancer_Evolution_III_Rally_Australia_Winner.jpg"
+			}
+		},
+		{
+			"cale_fisier": "corvette-tuning.jpg",
+			"titlu": "Chevrolet Corvette",
+			"alt": "Chevrolet Corvette neagra, modificata",
+			"text_descriere": "Pregatita pentru curse in linie dreapta",
+			"luni": [
+				"februarie",
+				"mai",
+				"iulie",
+				"octombrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Bull-Doser",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Tuned_Chevrolet_Corvette_(Ottawa_Classic_%26_Custom_Car_Show_%2713).jpg"
+			}
+		},
+		{
+			"cale_fisier": "skyline-gtr-spate.jpg",
+			"titlu": "Nissan Skyline, spate",
+			"alt": "Nissan Skyline albastru, vazut din spate",
+			"text_descriere": "Cele patru stopuri rotunde",
+			"luni": [
+				"februarie",
+				"aprilie",
+				"iulie",
+				"septembrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:1989-1991_Nissan_Skyline_GT-R_rear.jpg"
+			}
+		},
+		{
+			"cale_fisier": "golf-gti-2018.jpg",
+			"titlu": "VW Golf 7 GTI",
+			"alt": "Golf 7 GTI albastru inchis, parcat",
+			"text_descriere": "Suspensie mai joasa decat la versiunea normala",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "HJUdall",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:18_Volkswagen_Golf_GTI_SE.jpg"
+			}
+		},
+		{
+			"cale_fisier": "pontiac-firebird-tuning.jpg",
+			"titlu": "Pontiac Firebird",
+			"alt": "Pontiac Firebird neagra, la o expozitie",
+			"text_descriere": "Vopsea neagra lucioasa si capota modificata",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Bull-Doser",
+				"licenta": "Public domain",
+				"link_licenta": "",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Tuned_Pontiac_Firebird_(Ottawa_Classic_%26_Custom_Car_Show_%2713).jpg"
+			}
+		},
+		{
+			"cale_fisier": "motor-curse-turbo.jpg",
+			"titlu": "Motor de curse turbo",
+			"alt": "Motor de curse cu turbina, expus la muzeu",
+			"text_descriere": "Motor V de curse cu turbina",
+			"luni": [
+				"martie",
+				"mai",
+				"august",
+				"octombrie"
+			],
+			"atribuire": {
+				"autor": "Wilfredo Rodríguez (Wilfredor)",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Turbocharged_racing_V_engine,_Deutsches_Museum.jpg"
+			}
+		},
+		{
+			"cale_fisier": "toba-amg.jpg",
+			"titlu": "Evacuare AMG",
+			"alt": "Doua tevi de evacuare patrate",
+			"text_descriere": "Tevi duble de evacuare",
+			"luni": [
+				"februarie",
+				"mai",
+				"iulie",
+				"octombrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "Tokumeigakarinoaoshima",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:The_muffler_of_Mercedes-AMG_C63_S_(W205).JPG"
+			}
+		},
+		{
+			"cale_fisier": "lancer-evo-6.jpg",
+			"titlu": "Mitsubishi Lancer Evo VI",
+			"alt": "Mitsubishi Lancer Evo VI alb, parcat",
+			"text_descriere": "Versiunea de strada a masinii de raliu",
+			"luni": [
+				"februarie",
+				"aprilie",
+				"iulie",
+				"septembrie",
+				"decembrie"
+			],
+			"atribuire": {
+				"autor": "TTTNIS",
+				"licenta": "CC0",
+				"link_licenta": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_GSR_Evolution_VI.jpg"
+			}
+		},
+		{
+			"cale_fisier": "turbina.jpg",
+			"titlu": "Turbina",
+			"alt": "Turbina demontata, cu galerie de evacuare",
+			"text_descriere": "Turbina cu galeria de evacuare",
+			"luni": [
+				"ianuarie",
+				"aprilie",
+				"iunie",
+				"septembrie",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Tiia Monto",
+				"licenta": "CC BY 4.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/4.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:Turbocharger_3.jpg"
+			}
+		},
+		{
+			"cale_fisier": "stand-dinamometric.jpg",
+			"titlu": "Stand dinamometric",
+			"text_descriere": "Aici masuram puterea reala",
+			"luni": [
+				"ianuarie",
+				"martie",
+				"iunie",
+				"august",
+				"noiembrie"
+			],
+			"atribuire": {
+				"autor": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+				"licenta": "CC BY 3.0",
+				"link_licenta": "https://creativecommons.org/licenses/by/3.0",
+				"sursa": "https://commons.wikimedia.org/wiki/File:005_Chassis_dynamometer_car_testing_in_car_factory_-_Opel_Factory_in_Gliwice,_Poland_-_Rollenpr%C3%BCfstand.jpg"
+			}
+		}
+	]
+}
