@@ -22,7 +22,7 @@ a[href^="http"]:hover::before {
 
 /* pata de culoare din spatele linkului: are dimensiunea 0 si creste la hover */
 main a:where(:not(.btn)) {
-	background-image: radial-gradient(var(--culoare-baza-vie) 0%, var(--culoare-baza-vie) 40%, transparent 80%, transparent 100%);
+	background-image: radial-gradient(var(--culoare-pata) 0%, var(--culoare-pata) 40%, transparent 80%, transparent 100%);
 	background-repeat: no-repeat;
 	background-position: center;
 	background-size: 0 0;

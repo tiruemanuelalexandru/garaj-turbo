@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const pg = require("pg");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -18,6 +19,7 @@ console.log("Folderul curent de lucru (process.cwd()):", process.cwd());
 const obGlobal = {
 	obErori: null,
 	obImagini: null,
+	categorii: [], // valorile enumerarii din baza de date, pentru meniu
 	folderScss: path.join(__dirname, "resurse", "scss"),
 	folderCss: path.join(__dirname, "resurse", "css"),
 	folderBackup: path.join(__dirname, "backup")
@@ -30,6 +32,27 @@ for (let folder of vect_foldere) {
 	if (!fs.existsSync(caleFolder))
 		fs.mkdirSync(caleFolder);
 }
+
+
+// ==================== baza de date ====================
+
+// port: 5432, daca nu exista variabila de mediu PGPORT
+const client = new pg.Pool({
+	database: "garaj_turbo",
+	user: "garaj",
+	password: "garaj",
+	host: "localhost"
+});
+
+// valorile unei enumerari din baza de date, ca vector de stringuri
+async function valoriEnum(numeEnum) {
+	let rez = await client.query("select unnest(enum_range(null::" + numeEnum + ")) as valoare");
+	return rez.rows.map(rand => rand.valoare);
+}
+
+valoriEnum("categorie_produs")
+	.then(valori => obGlobal.categorii = valori)
+	.catch(eroare => console.error("Nu ma pot conecta la baza de date: " + eroare.message));
 
 
 // ==================== erori ====================
@@ -208,6 +231,12 @@ fs.watch(obGlobal.folderScss, function (eveniment, fisier) {
 
 // ==================== cereri ====================
 
+// datele de care are nevoie meniul, pe orice pagina
+app.use(function (req, res, next) {
+	res.locals.categorii = obGlobal.categorii;
+	next();
+});
+
 // adrese mult prea lungi: 414 (bonus)
 app.use(function (req, res, next) {
 	if (req.url.length > 500)
@@ -222,6 +251,7 @@ app.get("/favicon.ico", function (req, res) {
 	res.sendFile(path.join(__dirname, "resurse", "ico", "favicon.ico"));
 });
 
+app.use("/bootstrap-icons", express.static(path.join(__dirname, "node_modules", "bootstrap-icons", "font")));
 app.use("/bootstrap", express.static(path.join(__dirname, "node_modules", "bootstrap", "dist")));
 
 app.get(["/", "/index", "/home"], async function (req, res) {
@@ -245,6 +275,85 @@ app.get("/galerie-animata", function (req, res) {
 	res.render("pagini/galerie-animata", { imagini: imagini });
 });
 
+
+// ==================== produse ====================
+
+// adauga produsului data in cele doua forme: 2018-09-15 si Sâmbătă, 15-Septembrie-2018
+function adaugaData(prod) {
+	const zile = ["Duminica", "Luni", "Marti", "Miercuri", "Joi", "Vineri", "Sambata"];
+	const luni = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
+	let d = prod.data_adaugare;
+	prod.dataText = zile[d.getDay()] + ", " + d.getDate() + "-" + luni[d.getMonth()] + "-" + d.getFullYear();
+	prod.dataIso = d.toLocaleDateString("sv-SE"); // formatul suedez e an-luna-zi
+}
+
+// intervalele din selectul multiplu de pret; ultimul nu are maxim
+function intervalePret() {
+	let praguri = [0, 500, 1000, 2500];
+	return praguri.map(function (min, i) {
+		let max = praguri[i + 1];
+		return max ? { min: min, max: max, text: min + " - " + max } : { min: min, max: "Infinity", text: "peste " + min };
+	});
+}
+
+app.get("/produse", async function (req, res) {
+	let categorie = req.query.categorie;
+	if (categorie && !obGlobal.categorii.includes(categorie))
+		return afisareEroare(res, 404, "Categoria nu exista");
+
+	try {
+		// $1 e inlocuit de pg cu valoarea din vector, deci utilizatorul nu poate strica interogarea (SQL injection)
+		let rez = categorie
+			? await client.query("select * from produse where categorie = $1 order by id", [categorie])
+			: await client.query("select * from produse order by id");
+		let produse = rez.rows;
+
+		for (let prod of produse) {
+			adaugaData(prod);
+			let dinCategorie = produse.filter(p => p.categorie == prod.categorie).map(p => Number(p.pret));
+			prod.celMaiIeftin = Number(prod.pret) == Math.min(...dinCategorie);
+		}
+
+		// valorile din filtre vin din datele produselor; Set elimina dublurile
+		let greutati = produse.map(p => Number(p.greutate));
+		res.render("pagini/produse", {
+			produse: produse,
+			categorie: categorie,
+			greutateMin: Math.min(...greutati),
+			greutateMax: Math.max(...greutati),
+			culori: [...new Set(produse.map(p => p.culoare))].sort(),
+			materiale: [...new Set(produse.flatMap(p => p.materiale.split(", ")))].sort(),
+			utilizari: await valoriEnum("utilizare_produs"),
+			intervale: intervalePret()
+		});
+	} catch (eroare) {
+		console.error(eroare.message);
+		afisareEroare(res);
+	}
+});
+
+app.get("/produs/:id", async function (req, res) {
+	if (!/^\d{1,9}$/.test(req.params.id)) // id-ul trebuie sa fie numar
+		return afisareEroare(res, 404, "Produsul nu exista");
+
+	try {
+		let rez = await client.query("select * from produse where id = $1", [req.params.id]);
+		if (rez.rowCount == 0)
+			return afisareEroare(res, 404, "Produsul nu exista");
+
+		let prod = rez.rows[0];
+		adaugaData(prod);
+
+		// similare: din aceeasi categorie, cele mai apropiate ca pret
+		let similare = await client.query("select * from produse where categorie = $1 and id != $2 order by abs(pret - $3) limit 3", [prod.categorie, prod.id, prod.pret]);
+		res.render("pagini/produs", { prod: prod, similare: similare.rows });
+	} catch (eroare) {
+		console.error(eroare.message);
+		afisareEroare(res);
+	}
+});
+
+
 // ruta generala: /despre randeaza views/pagini/despre.ejs; trebuie sa fie ultimul app.get
 app.get("/*pagina", function (req, res) {
 	if (path.extname(req.path) == ".ejs")
@@ -254,8 +363,8 @@ app.get("/*pagina", function (req, res) {
 		return afisareEroare(res, 403);
 
 	// paginile noastre se cer fara extensie, deci un fisier cerut aici nu exista;
-	// sablonul de eroare nu se poate cere direct, pentru ca are nevoie de date
-	if (path.extname(req.path) != "" || req.path == "/eroare")
+	// sabloanele eroare si produs nu se pot cere direct, pentru ca au nevoie de date
+	if (path.extname(req.path) != "" || ["/eroare", "/produs"].includes(req.path))
 		return afisareEroare(res, 404);
 
 	res.render("pagini" + req.path, function (eroare, rezultatRandare) {

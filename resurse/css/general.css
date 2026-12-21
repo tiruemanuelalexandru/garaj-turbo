@@ -14,6 +14,9 @@ body {
 	--culoare-vizitat: var(--culoare-maro); /* linkuri vizitate */
 	--culoare-zona: #dcebf4;                /* fundal pentru zone */
 	--culoare-fundal: #f4f7f9;              /* fundalul paginii, text pe inchis */
+	--culoare-bara: #123047;                /* fundalul pentru header si footer */
+	--culoare-text-bara: #f4f7f9;           /* textul din header si footer */
+	--culoare-pata: #ffa366;                /* pata din spatele linkurilor */
 	--culoare-contur: rgb(232 89 12 / 0.7); /* culoarea de baza, transparenta */
 
 	/* spatieri */
@@ -21,6 +24,20 @@ body {
 	--spatiu-grid: 1.5rem;
 	--spatiu-zona: 1.2rem;
 	--raza: 0.6rem;
+}
+
+/* tema intunecata: aceleasi variabile, alte valori */
+[data-bs-theme="dark"] body {
+	--culoare-baza-deschisa: #5c2c12;
+	--culoare-maro: #c9a592;
+	--culoare-gri: #a9c4d0;
+	--culoare-text: #e4eef5;
+	--culoare-link: #6cc0ea;
+	--culoare-vizitat: #ffb080;
+	--culoare-zona: #16344a;
+	--culoare-fundal: #0d2233;
+	--culoare-bara: #071521;
+	--culoare-pata: #7a3a12;
 }
 
 html {
@@ -76,11 +93,20 @@ h3 {
 
 header, footer {
 	padding: var(--spatiu-zona);
-	color: var(--culoare-fundal);
-	background-color: var(--culoare-text);
+	color: var(--culoare-text-bara);
+	background-color: var(--culoare-bara);
+}
+
+/* comutatorul de tema, in coltul din dreapta sus */
+#tema {
+	position: absolute;
+	right: var(--spatiu-zona);
+	z-index: 3; /* peste meniu, care are z-index 2 */
+	margin: 0;
 }
 
 header {
+	position: relative;
 	border-radius: 0 0 var(--raza) var(--raza);
 }
 
@@ -101,7 +127,7 @@ main a:where(:not(.btn)) {
 }
 
 footer a {
-	color: var(--culoare-fundal);
+	color: var(--culoare-text-bara);
 }
 
 address {

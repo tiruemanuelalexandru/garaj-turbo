@@ -9,8 +9,8 @@ $distanta-bare: 0.6rem;
 
 // culorile meniului stau in variabile CSS, ca sa poata fi schimbate odata cu tema
 body {
-	--meniu-fundal: var(--culoare-text);
-	--meniu-text: var(--culoare-fundal);
+	--meniu-fundal: var(--culoare-bara);
+	--meniu-text: var(--culoare-text-bara);
 	--meniu-text-hover: var(--culoare-baza-vie);
 	--meniu-linie: var(--culoare-baza);
 }

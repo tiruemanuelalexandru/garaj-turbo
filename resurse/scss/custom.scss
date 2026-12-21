@@ -41,6 +41,21 @@
 	$h3-font-size: 1.2rem,
 	$font-family-base: '"Exo 2", sans-serif',
 
+	// butoane
+	$btn-border-radius: 1.2rem,
+	$btn-border-width: 3px,
+
+	// bulina de la range e cu 50% mai mare decat fontul din html (1rem)
+	$form-range-thumb-width: 1.5rem,
+	$form-range-thumb-height: 1.5rem,
+	$form-range-thumb-bg: #e8590c,
+	$form-range-thumb-active-bg: #a83f06,
+	$form-range-track-bg: #0b5f8f,
+
+	// tema intunecata
+	$body-bg-dark: #0d2233,
+	$body-color-dark: #e4eef5,
+
 	// in plus
 	$btn-font-weight: 700,
 	$card-cap-bg: #ffd9c2

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - piese tuning<%= categorie ? ": " + categorie : "" %></title>
+	<meta name="description" content="Piese tuning la Garaj Turbo: turbine, evacuare sport, amortizoare reglabile, jante aliaj. Filtreaza dupa pret, material si utilizare.">
+	<meta name="keywords" content="piese tuning, turbine, jante aliaj, evacuare sport, amortizoare reglabile, pret">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "produse"] }) %>
+	<script src="/resurse/js/produse.js"></script>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section id="filtre">
+			<h2>Filtre</h2>
+			<div class="row g-3">
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-nume">Nume</label>
+					<input class="form-control" type="text" id="inp-nume" placeholder="ex: janta">
+					<div class="invalid-feedback">Numele poate avea doar litere, cifre, spatii si cratima.</div>
+				</div>
+
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-culoare">Culoare</label>
+					<input class="form-control" id="inp-culoare" list="lista-culori" placeholder="orice culoare">
+					<div class="invalid-feedback">Alege o culoare din lista sau lasa campul gol.</div>
+					<datalist id="lista-culori">
+					<% for (let culoare of culori) { -%>
+						<option value="<%= culoare %>"></option>
+					<% } -%>
+					</datalist>
+				</div>
+
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-material">Material</label>
+					<select class="form-select" id="inp-material">
+						<option value="oricare" selected>oricare</option>
+					<% for (let material of materiale) { -%>
+						<option value="<%= material %>"><%= material %></option>
+					<% } -%>
+					</select>
+				</div>
+
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-greutate">Greutate maxima (kg)</label>
+					<div class="d-flex align-items-center gap-2">
+						<span><%= greutateMin %></span>
+						<input class="form-range" type="range" id="inp-greutate" min="<%= greutateMin %>" max="<%= greutateMax %>" step="0.1" value="<%= greutateMax %>">
+						<span><%= greutateMax %></span>
+						<span id="val-range">(<%= greutateMax %>)</span>
+					</div>
+				</div>
+
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-pret">Pret in lei (tine Ctrl pentru mai multe)</label>
+					<select class="form-select" id="inp-pret" multiple size="4">
+					<% for (let interval of intervale) { -%>
+						<option value="<%= interval.min %>:<%= interval.max %>" selected><%= interval.text %></option>
+					<% } -%>
+					</select>
+					<div class="invalid-feedback">Alege cel putin un interval de pret.</div>
+				</div>
+
+				<div class="col-12 col-md-6 col-lg-4">
+					<div class="form-floating">
+						<textarea class="form-control" id="inp-descriere" placeholder="+cuvant -cuvant"></textarea>
+						<label for="inp-descriere">Descriere: +motor -oras</label>
+						<div class="invalid-feedback">Fiecare cuvant trebuie sa inceapa cu + sau cu -.</div>
+					</div>
+				</div>
+
+				<fieldset class="col-12 col-md-6 col-lg-4">
+					<legend>Utilizare</legend>
+					<div class="btn-group">
+						<input class="btn-check" type="radio" name="gr-utilizare" id="utilizare-toate" value="toate" checked>
+						<label class="btn btn-outline-secondary btn-sm" for="utilizare-toate">toate</label>
+					<% for (let utilizare of utilizari) { -%>
+						<input class="btn-check" type="radio" name="gr-utilizare" id="utilizare-<%= utilizare %>" value="<%= utilizare %>">
+						<label class="btn btn-outline-secondary btn-sm" for="utilizare-<%= utilizare %>"><%= utilizare %></label>
+					<% } -%>
+					</div>
+				</fieldset>
+
+				<div class="col-12 col-md-6 col-lg-4">
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" id="inp-montaj">
+						<label class="form-check-label" for="inp-montaj">doar cu montaj inclus</label>
+					</div>
+				</div>
+			</div>
+
+			<div id="butoane">
+				<button class="btn btn-primary" id="filtrare" title="filtreaza"><i class="bi bi-funnel"></i> <span>filtreaza</span></button>
+				<button class="btn btn-secondary" id="sort-cresc" title="sorteaza crescator dupa pret si culoare"><i class="bi bi-sort-up"></i> <span>sorteaza crescator</span></button>
+				<button class="btn btn-secondary" id="sort-descresc" title="sorteaza descrescator dupa pret si culoare"><i class="bi bi-sort-down"></i> <span>sorteaza descrescator</span></button>
+				<button class="btn btn-secondary" id="calculare" title="calculeaza suma preturilor"><i class="bi bi-calculator"></i> <span>calculeaza suma</span></button>
+				<button class="btn btn-primary" id="resetare" title="reseteaza filtrele"><i class="bi bi-arrow-counterclockwise"></i> <span>reseteaza</span></button>
+			</div>
+		</section>
+
+		<section id="produse">
+			<h2>Produse<%= categorie ? ": " + categorie : "" %></h2>
+			<p>Produse afisate: <b id="nr-produse"><%= produse.length %></b></p>
+			<p id="fara-produse">Nu exista produse conform filtrarii curente.</p>
+			<div id="grid-produse">
+			<% for (let prod of produse) { -%>
+				<article class="produs <%= prod.categorie %>" id="articol_<%= prod.id %>">
+					<h3><a class="val-nume" href="/produs/<%= prod.id %>"><%= prod.nume %></a></h3>
+					<p>Categorie: <span class="val-categorie"><%= prod.categorie %></span></p>
+					<div class="descriere-imagine">
+						<p class="val-descriere"><%= prod.descriere %></p>
+						<a href="/produs/<%= prod.id %>"><img src="/resurse/imagini/produse/<%= prod.imagine %>" alt="<%= prod.nume %>"></a>
+					</div>
+					<p><small><a href="/documentatie#credit-<%= prod.imagine.replace(/\.[^.]+$/, "") %>">Sursa si licenta imaginii</a></small></p>
+				<% if (prod.celMaiIeftin) { -%>
+					<p class="ieftin"><i class="bi bi-tag-fill"></i> Cel mai ieftin din categoria <%= prod.categorie %></p>
+				<% } -%>
+					<ul>
+						<li>pret: <b><span class="val-pret"><%= prod.pret %></span> lei</b></li>
+						<li>greutate: <span class="val-greutate"><%= prod.greutate %></span> kg</li>
+						<li>culoare: <span class="val-culoare"><%= prod.culoare %></span></li>
+						<li>materiale: <span class="val-materiale"><%= prod.materiale %></span></li>
+						<li>utilizare: <span class="val-utilizare"><%= prod.utilizare %></span></li>
+						<li>in oferta din: <time datetime="<%= prod.dataIso %>"><%= prod.dataText %></time></li>
+						<li>montaj inclus: <span class="val-montaj"><%= prod.montaj_inclus ? "da" : "nu" %></span></li>
+					</ul>
+				</article>
+			<% } -%>
+			</div>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

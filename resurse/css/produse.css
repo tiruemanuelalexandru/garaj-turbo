@@ -1,0 +1,128 @@
+/* ===== filtre ===== */
+#filtre legend {
+	font-size: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+#inp-descriere {
+	height: 6.5rem;
+}
+
+/* pe tema intunecata, butoanele neselectate au nevoie de o culoare mai deschisa */
+[data-bs-theme="dark"] .btn-outline-secondary {
+	--bs-btn-color: var(--culoare-link);
+	--bs-btn-border-color: var(--culoare-link);
+}
+
+#butoane {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+/* ===== lista de produse ===== */
+#grid-produse {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--spatiu-grid);
+}
+
+.produs {
+	padding: var(--spatiu-zona);
+	background-color: var(--culoare-fundal);
+	border: 1px solid var(--culoare-link);
+	border-radius: var(--raza);
+}
+
+.produs ul {
+	margin-bottom: 0;
+}
+
+/* descrierea in stanga, imaginea in dreapta */
+.descriere-imagine {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.8rem;
+}
+
+.descriere-imagine p {
+	flex: 1;
+	margin-top: 0;
+}
+
+.descriere-imagine a {
+	width: 45%;
+}
+
+.descriere-imagine img {
+	display: block;
+	width: 100%;
+	border-radius: var(--raza);
+}
+
+.ieftin {
+	padding: 0.2rem 0.5rem;
+	font-weight: bold;
+	color: var(--culoare-text);
+	background-color: var(--culoare-baza-deschisa);
+	border-left: 0.3rem solid var(--culoare-baza);
+}
+
+#fara-produse {
+	display: none;
+	font-weight: bold;
+}
+
+#rezultat-calcul {
+	position: fixed;
+	top: 40%;
+	left: 50%;
+	padding: 1.5rem;
+	font-weight: bold;
+	color: var(--culoare-text);
+	background-color: var(--culoare-baza-deschisa);
+	border: 0.2rem solid var(--culoare-baza);
+	border-radius: var(--raza);
+	transform: translateX(-50%);
+}
+
+/* ===== pagina unui produs ===== */
+#produs-unic img {
+	width: 100%;
+	max-width: 700px;
+	border-radius: var(--raza);
+}
+
+#grid-similare {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--spatiu-grid);
+}
+
+#grid-similare a {
+	text-align: center;
+}
+
+#grid-similare img {
+	display: block;
+	width: 100%;
+	border-radius: var(--raza);
+}
+
+@media screen and (max-width: 1000px) {
+	#grid-produse {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 600px) {
+	#grid-produse {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* pe ecran mic butoanele raman doar cu iconul */
+	#butoane span {
+		display: none;
+	}
+}

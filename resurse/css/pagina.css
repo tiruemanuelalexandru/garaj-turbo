@@ -8,6 +8,10 @@ main > section {
 	box-shadow: 0 0.1rem 0.4rem var(--culoare-albastra);
 }
 
+main > section > :last-child {
+	margin-bottom: 0;
+}
+
 ol {
 	margin-left: 1rem;
 	padding-left: 0.5rem;

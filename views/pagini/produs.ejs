@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - <%= prod.nume %></title>
+	<meta name="description" content="<%= prod.descriere %>">
+	<meta name="keywords" content="piese tuning, <%= prod.nume %>, <%= prod.categorie %>">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "produse"] }) %>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section id="produs-unic">
+			<h2><%= prod.nume %></h2>
+			<div class="row g-4">
+				<div class="col-12 col-lg-6">
+					<img src="/resurse/imagini/produse/<%= prod.imagine %>" alt="<%= prod.nume %>">
+					<p><small><a href="/documentatie#credit-<%= prod.imagine.replace(/\.[^.]+$/, "") %>">Sursa si licenta imaginii</a></small></p>
+				</div>
+				<div class="col-12 col-lg-6">
+					<p><%= prod.descriere %></p>
+					<ul>
+						<li>pret: <b><%= prod.pret %> lei</b></li>
+						<li>categorie: <a href="/produse?categorie=<%= prod.categorie %>"><%= prod.categorie %></a></li>
+						<li>utilizare: <%= prod.utilizare %></li>
+						<li>greutate: <%= prod.greutate %> kg</li>
+						<li>culoare: <%= prod.culoare %></li>
+						<li>materiale: <%= prod.materiale %></li>
+						<li>montaj inclus: <%= prod.montaj_inclus ? "da" : "nu" %></li>
+						<li>garantie: <%= prod.garantie_luni %> luni</li>
+						<li>in oferta din: <time datetime="<%= prod.dataIso %>"><%= prod.dataText %></time></li>
+						<li>cod produs: GT-<%= prod.id %></li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="similare">
+			<h2>Produse similare</h2>
+			<div id="grid-similare">
+			<% for (let s of similare) { -%>
+				<a href="/produs/<%= s.id %>">
+					<img src="/resurse/imagini/produse/<%= s.imagine %>" alt="<%= s.nume %>">
+					<%= s.nume %>, <%= s.pret %> lei
+				</a>
+			<% } -%>
+			</div>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

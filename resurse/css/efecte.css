@@ -21,7 +21,7 @@ hr::before {
 	font-size: 4rem;
 	line-height: 1;
 	color: var(--culoare-baza);
-	transform: translate(-50%, -30%); /* semnul * e desenat in partea de sus a literei */
+	transform: translate(-50%, -38%); /* semnul * e desenat in partea de sus a literei */
 }
 
 /* ===== duotone ===== */
