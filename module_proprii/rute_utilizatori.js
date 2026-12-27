@@ -244,10 +244,10 @@ function adaugaRuteUtilizatori(app, afisareEroare) {
 			let link = "http://" + Utilizator.numeDomeniu + "/confirmare_inreg/" + utilizator.token1 + "/"
 				+ inverseaza(utilizator.username) + "/" + encodeURIComponent(utilizator.token2);
 			try {
-				await utilizator.trimiteMail("Buna, " + utilizator.username,
-					"Bine ai venit in comunitatea Garaj Turbo. Confirma contul aici: " + link,
-					"<p><span style='font-size: 2em; background-color: lightblue'>Bine ai venit</span> in comunitatea Garaj Turbo.</p>"
-					+ "<p><a href='" + link + "'>Confirma contul</a></p>");
+				await utilizator.trimiteMail("Bună, " + utilizator.username,
+					"Bine ai venit în comunitatea Garaj Turbo. Confirmă contul aici: " + link,
+					"<p><span style='font-size: 2em; background-color: lightblue'>Bine ai venit</span> în comunitatea Garaj Turbo.</p>"
+					+ "<p><a href='" + link + "'>Confirmă contul</a></p>");
 			} catch (eroare) { // fara mail nu s-ar putea confirma contul, deci nu il pastram
 				console.error(eroare.message);
 				await utilizator.sterge();
@@ -340,10 +340,10 @@ function adaugaRuteUtilizatori(app, afisareEroare) {
 			await utilizator.modifica(dateNoi); // schimba si adresa de mail a obiectului, deci mailul pleaca la cea noua
 
 			let text = "Nume: " + utilizator.nume + "; prenume: " + utilizator.prenume + "; e-mail: " + utilizator.email
-				+ "; data nasterii: " + (utilizator.data_nasterii || "-") + "; culoare chat: " + utilizator.culoare_chat
-				+ "; parola: " + (date.parola_noua ? "schimbata" : "neschimbata") + "; poza: " + (formular.fisier ? "schimbata" : "neschimbata");
+				+ "; data nașterii: " + (utilizator.data_nasterii || "-") + "; culoare chat: " + utilizator.culoare_chat
+				+ "; parola: " + (date.parola_noua ? "schimbată" : "neschimbată") + "; poza: " + (formular.fisier ? "schimbată" : "neschimbată");
 			try {
-				await utilizator.trimiteMail("Datele contului tau au fost modificate", text, "<p>" + text.replaceAll("; ", "<br>") + "</p>");
+				await utilizator.trimiteMail("Datele contului tău au fost modificate", text, "<p>" + text.replaceAll("; ", "<br>") + "</p>");
 			} catch (eroare) { // datele sunt deja salvate
 				console.error("Mail profil: " + eroare.message);
 			}
@@ -362,8 +362,8 @@ function adaugaRuteUtilizatori(app, afisareEroare) {
 		await utilizator.sterge();
 		stergePoza(utilizator.username);
 		try {
-			await utilizator.trimiteMail("La revedere", "Contul tau Garaj Turbo a fost sters. La revedere, " + utilizator.prenume + "!",
-				"<p>Contul tau Garaj Turbo a fost sters.</p><p>La revedere, " + utilizator.prenume + "!</p>");
+			await utilizator.trimiteMail("La revedere", "Contul tău Garaj Turbo a fost șters. La revedere, " + utilizator.prenume + "!",
+				"<p>Contul tău Garaj Turbo a fost șters.</p><p>La revedere, " + utilizator.prenume + "!</p>");
 		} catch (eroare) { // contul e deja sters
 			console.error("Mail stergere: " + eroare.message);
 		}
@@ -385,9 +385,9 @@ function adaugaRuteUtilizatori(app, afisareEroare) {
 
 		await utilizator.modifica({ blocat: !utilizator.blocat });
 		if (utilizator.blocat) {
-			let mesaj = "N-ai fost cuminte, " + utilizator.prenume + " " + utilizator.nume + ", asa ca te-am blocat!";
+			let mesaj = "N-ai fost cuminte, " + utilizator.prenume + " " + utilizator.nume + ", așa că te-am blocat!";
 			try {
-				await utilizator.trimiteMail("Contul tau a fost blocat", mesaj, "<p>" + mesaj + "</p>");
+				await utilizator.trimiteMail("Contul tău a fost blocat", mesaj, "<p>" + mesaj + "</p>");
 			} catch (eroare) {
 				console.error("Mail blocare: " + eroare.message);
 			}
