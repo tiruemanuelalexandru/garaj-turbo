@@ -3,7 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
-const pg = require("pg");
+const AccesBD = require("./module_proprii/accesbd.js");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -36,17 +36,15 @@ for (let folder of vect_foldere) {
 
 // ==================== baza de date ====================
 
-// port: 5432, daca nu exista variabila de mediu PGPORT
-const client = new pg.Pool({
-	database: "garaj_turbo",
-	user: "garaj",
-	password: "garaj",
-	host: "localhost"
-});
+const bd = AccesBD.getInstanta();
 
-// valorile unei enumerari din baza de date, ca vector de stringuri
+/**
+ * Citeste valorile unei enumerari din baza de date.
+ * @param {string} numeEnum
+ * @returns {Promise<string[]>}
+ */
 async function valoriEnum(numeEnum) {
-	let rez = await client.query("select unnest(enum_range(null::" + numeEnum + ")) as valoare");
+	let rez = await bd.selectAsync({ tabel: "unnest(enum_range(null::" + numeEnum + ")) as valoare" });
 	return rez.rows.map(rand => rand.valoare);
 }
 
@@ -59,7 +57,7 @@ valoriEnum("categorie_produs")
 
 const caleErori = path.join(__dirname, "resurse", "json", "erori.json");
 
-// verifica fisierul cu erori si afiseaza ce lipseste (bonus)
+/** Verifica fisierul erori.json si afiseaza in consola ce lipseste sau ce e dublat (bonus). */
 function verificaErori() {
 	if (!fs.existsSync(caleErori)) {
 		console.error("Nu exista fisierul cu erori: " + caleErori + ". Serverul se inchide.");
@@ -96,7 +94,7 @@ function verificaErori() {
 	}
 }
 
-// citeste erorile din JSON si le salveaza in obGlobal
+/** Citeste erorile din JSON si le salveaza in obGlobal.obErori, cu caile imaginilor completate. */
 function initErori() {
 	obGlobal.obErori = JSON.parse(fs.readFileSync(caleErori, "utf-8"));
 	let caleBaza = obGlobal.obErori.cale_baza;
@@ -106,7 +104,14 @@ function initErori() {
 		eroare.imagine = path.posix.join(caleBaza, eroare.imagine);
 }
 
-// afiseaza pagina de eroare; titlul, textul si imaginea date ca argumente au prioritate fata de JSON
+/**
+ * Afiseaza pagina de eroare. Titlul, textul si imaginea date ca argumente au prioritate fata de cele din JSON.
+ * @param {express.Response} res Raspunsul catre client
+ * @param {number} [identificator] Codul erorii; daca lipseste, se afiseaza eroarea default
+ * @param {string} [titlu]
+ * @param {string} [text]
+ * @param {string} [imagine]
+ */
 function afisareEroare(res, identificator, titlu, text, imagine) {
 	let eroare = obGlobal.obErori.info_erori.find(e => e.identificator == identificator);
 
@@ -128,7 +133,10 @@ initErori();
 
 // ==================== galerii ====================
 
-// verifica fisierul cu imagini (bonus)
+/**
+ * Verifica daca exista folderul galeriei si toate imaginile din JSON (bonus).
+ * @param {Object} ob Obiectul citit din galerie.json
+ */
 function verificaImagini(ob) {
 	let folder = path.join(__dirname, ob.cale_galerie);
 	if (!fs.existsSync(folder))
@@ -139,7 +147,7 @@ function verificaImagini(ob) {
 			console.error("galerie.json: lipseste imaginea " + imag.cale_fisier + " (titlu: " + imag.titlu + ")");
 }
 
-// citeste JSON-ul si calculeaza adresele celor 3 dimensiuni ale fiecarei imagini
+/** Citeste galerie.json si calculeaza adresele celor 3 dimensiuni ale fiecarei imagini. */
 function initImagini() {
 	let ob = JSON.parse(fs.readFileSync(path.join(__dirname, "resurse", "json", "galerie.json"), "utf-8"));
 	verificaImagini(ob);
@@ -154,7 +162,11 @@ function initImagini() {
 }
 initImagini();
 
-// genereaza cu sharp variantele mediu si mic, daca nu exista deja
+/**
+ * Genereaza cu sharp variantele mediu si mic, daca nu exista deja.
+ * @param {Object[]} imagini
+ * @returns {Promise<void>}
+ */
 async function genereazaImaginiMici(imagini) {
 	for (let imag of imagini)
 		for (let [cale, latime] of [[imag.mediu, 380], [imag.mic, 300]]) {
@@ -166,7 +178,10 @@ async function genereazaImaginiMici(imagini) {
 		}
 }
 
-// datele galeriei statice: doar imaginile lunii curente, cel mult 12
+/**
+ * Pregateste galeria statica: doar imaginile lunii curente, cel mult 12.
+ * @returns {Promise<{luna: string, imagini: Object[]}>}
+ */
 async function dateGalerieStatica() {
 	let data = new Date(); // la prezentare: new Date("2026-07-15") arata luna iulie
 	let luna = data.toLocaleDateString("ro-RO", { month: "long" });
@@ -178,7 +193,10 @@ async function dateGalerieStatica() {
 
 // ==================== compilare SCSS ====================
 
-// copiaza in backup css-ul vechi; numele primeste si momentul salvarii (bonus)
+/**
+ * Copiaza in backup fisierul css vechi; numele primeste si momentul salvarii (bonus).
+ * @param {string} caleCss Cale absoluta
+ */
 function salveazaBackup(caleCss) {
 	if (!fs.existsSync(caleCss))
 		return;
@@ -192,7 +210,11 @@ function salveazaBackup(caleCss) {
 	}
 }
 
-// caile relative pornesc din folderScss, respectiv folderCss; fara caleCss se pastreaza numele fisierului scss
+/**
+ * Compileaza un fisier scss in css. Caile relative pornesc din folderScss, respectiv folderCss.
+ * @param {string} caleScss
+ * @param {string} [caleCss] Daca lipseste, se foloseste numele fisierului scss
+ */
 function compileazaScss(caleScss, caleCss) {
 	if (!caleCss)
 		caleCss = path.parse(caleScss).name + ".css"; // merge si pentru nume cu puncte: stil.frumos.scss (bonus)
@@ -205,7 +227,7 @@ function compileazaScss(caleScss, caleCss) {
 	salveazaBackup(caleCss);
 	let rezultat = sass.compile(caleScss, {
 		quietDeps: true, // fara avertismentele din codul Bootstrap
-		silenceDeprecations: ["import"]
+		silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"]
 	});
 	// pastram separatorul simplu si in CSS-ul compilat din Bootstrap
 	fs.writeFileSync(caleCss, rezultat.css.replaceAll(String.fromCodePoint(8212), "-"));
@@ -256,7 +278,7 @@ app.use("/bootstrap", express.static(path.join(__dirname, "node_modules", "boots
 
 app.get(["/", "/index", "/home"], async function (req, res) {
 	let galerie = await dateGalerieStatica();
-	res.render("pagini/index", { ip: req.ip, luna: galerie.luna, imagini: galerie.imagini });
+	res.render("pagini/index", { ip: req.ip, luna: galerie.luna, imagini: galerie.imagini, carusel: await produseAleatoare() });
 });
 
 app.get("/galerie-statica", async function (req, res) {
@@ -278,7 +300,10 @@ app.get("/galerie-animata", function (req, res) {
 
 // ==================== produse ====================
 
-// adauga produsului data in cele doua forme: 2018-09-15 si Sâmbătă, 15-Septembrie-2018
+/**
+ * Adauga produsului data in doua forme: dataIso (2018-09-15) si dataText (Sâmbătă, 15-Septembrie-2018).
+ * @param {Object} prod Un rand din tabelul produse
+ */
 function adaugaData(prod) {
 	const zile = ["Duminica", "Luni", "Marti", "Miercuri", "Joi", "Vineri", "Sambata"];
 	const luni = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
@@ -287,7 +312,10 @@ function adaugaData(prod) {
 	prod.dataIso = d.toLocaleDateString("sv-SE"); // formatul suedez e an-luna-zi
 }
 
-// intervalele din selectul multiplu de pret; ultimul nu are maxim
+/**
+ * Intervalele din selectul multiplu de pret; ultimul nu are maxim.
+ * @returns {{min: number, max: (number|string), text: string}[]}
+ */
 function intervalePret() {
 	let praguri = [0, 500, 1000, 2500];
 	return praguri.map(function (min, i) {
@@ -302,10 +330,13 @@ app.get("/produse", async function (req, res) {
 		return afisareEroare(res, 404, "Categoria nu exista");
 
 	try {
-		// $1 e inlocuit de pg cu valoarea din vector, deci utilizatorul nu poate strica interogarea (SQL injection)
-		let rez = categorie
-			? await client.query("select * from produse where categorie = $1 order by id", [categorie])
-			: await client.query("select * from produse order by id");
+		// $1 e inlocuit de pg cu valoarea din parametri, deci utilizatorul nu poate strica interogarea (SQL injection)
+		let rez = await bd.selectAsync({
+			tabel: "produse",
+			conditii: categorie ? ["categorie = $1"] : [],
+			parametri: categorie ? [categorie] : [],
+			ordine: "id"
+		});
 		let produse = rez.rows;
 
 		for (let prod of produse) {
@@ -315,7 +346,8 @@ app.get("/produse", async function (req, res) {
 		}
 
 		// valorile din filtre vin din datele produselor; Set elimina dublurile
-		let greutati = produse.map(p => Number(p.greutate));
+		// (daca nu mai e niciun produs in categorie, folosim 0)
+		let greutati = produse.length > 0 ? produse.map(p => Number(p.greutate)) : [0];
 		res.render("pagini/produse", {
 			produse: produse,
 			categorie: categorie,
@@ -332,12 +364,36 @@ app.get("/produse", async function (req, res) {
 	}
 });
 
+/**
+ * Alege produse aleatoare pentru carusel.
+ * @param {number[]} [fara] Id-urile produselor care nu trebuie alese
+ * @returns {Promise<Object[]>} Cel mult 5 produse; vector gol daca baza de date nu raspunde
+ */
+async function produseAleatoare(fara = []) {
+	try {
+		let rez = await bd.selectAsync({ tabel: "produse", conditii: ["id != all($1)"], parametri: [fara], ordine: "random()", limita: 5 });
+		return rez.rows;
+	} catch (eroare) { // prima pagina trebuie sa mearga si fara baza de date
+		console.error(eroare.message);
+		return [];
+	}
+}
+
+// trimite doar continutul caruselului, cerut cu fetch din carusel.js
+app.get("/carusel", async function (req, res) {
+	let iduri = String(req.query.fara || "").split(",").map(Number).filter(id => Number.isInteger(id) && id > 0 && id < 2 ** 31);
+	let produse = await produseAleatoare(iduri);
+	if (produse.length == 0)
+		return res.sendStatus(404);
+	res.render("fragmente/carusel", { carusel: produse });
+});
+
 app.get("/produs/:id", async function (req, res) {
 	if (!/^\d{1,9}$/.test(req.params.id)) // id-ul trebuie sa fie numar
 		return afisareEroare(res, 404, "Produsul nu exista");
 
 	try {
-		let rez = await client.query("select * from produse where id = $1", [req.params.id]);
+		let rez = await bd.selectAsync({ tabel: "produse", conditii: ["id = $1"], parametri: [req.params.id] });
 		if (rez.rowCount == 0)
 			return afisareEroare(res, 404, "Produsul nu exista");
 
@@ -345,7 +401,13 @@ app.get("/produs/:id", async function (req, res) {
 		adaugaData(prod);
 
 		// similare: din aceeasi categorie, cele mai apropiate ca pret
-		let similare = await client.query("select * from produse where categorie = $1 and id != $2 order by abs(pret - $3) limit 3", [prod.categorie, prod.id, prod.pret]);
+		let similare = await bd.selectAsync({
+			tabel: "produse",
+			conditii: ["categorie = $1", "id != $2"],
+			parametri: [prod.categorie, prod.id, prod.pret],
+			ordine: "abs(pret - $3)",
+			limita: 3
+		});
 		res.render("pagini/produs", { prod: prod, similare: similare.rows });
 	} catch (eroare) {
 		console.error(eroare.message);

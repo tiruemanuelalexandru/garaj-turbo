@@ -1,0 +1,30 @@
+#recomandate {
+	margin-top: var(--spatiu-grid);
+}
+
+#carusel-produse {
+	max-width: 800px;
+	margin: auto;
+	border: 0.2rem solid var(--culoare-baza);
+	border-radius: var(--raza);
+	overflow: hidden;
+}
+
+#carusel-produse img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+/* fundal semitransparent, ca textul sa se vada peste orice imagine */
+#carusel-produse .carousel-caption {
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 0.5rem 15% 2.2rem 15%;
+	color: var(--culoare-text-bara);
+	background-color: rgb(7 21 33 / 0.75);
+}
+
+#carusel-produse .carousel-caption p {
+	margin: 0;
+}

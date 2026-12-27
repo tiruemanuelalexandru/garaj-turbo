@@ -4,7 +4,8 @@
 	<title>Garaj Turbo - piese tuning si service de tuning auto in Bucuresti</title>
 	<meta name="description" content="Garaj Turbo: piese tuning si service de tuning auto in Bucuresti. Turbine, suspensie reglabila, jante si remapare ECU, cu masurare pe stand.">
 	<meta name="keywords" content="tuning auto, piese tuning, turbina, suspensie reglabila, jante, remapare ECU, stand dinamometric">
-	<%- include("../fragmente/head", { stiluri: ["layout", "tabel", "taburi", "video", "galerie-statica"] }) %>
+	<%- include("../fragmente/head", { stiluri: ["layout", "tabel", "taburi", "video", "galerie-statica", "carusel"] }) %>
+	<script src="/resurse/js/carusel.js"></script>
 </head>
 <body id="inceput">
 	<%- include("../fragmente/header") %>
@@ -193,6 +194,7 @@
 				<section id="date-utilizator">
 					<h2>Datele tale</h2>
 					<p>Adresa ta IP: <%= ip %></p>
+					<p id="ultimul-produs">Inca nu ai vazut niciun produs.</p>
 				</section>
 
 				<section id="pareri">
@@ -228,6 +230,15 @@
 				<p>Site facut cu Node.js, Express, EJS, SASS, Bootstrap si PostgreSQL.</p>
 			</section>
 		</div>
+
+	<% if (carusel.length > 0) { -%>
+		<section id="recomandate">
+			<h2>Produse recomandate</h2>
+			<div id="carusel-produse" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+				<%- include("../fragmente/carusel") %>
+			</div>
+		</section>
+	<% } -%>
 
 		<hr>
 

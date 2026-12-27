@@ -1,0 +1,47 @@
+#banner {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	z-index: 4;
+	width: 100%;
+	margin: 0;
+	padding: 0.6rem;
+	text-align: center;
+	color: var(--culoare-text);
+	background-color: var(--culoare-baza-deschisa);
+	border-top: 0.2rem solid var(--culoare-baza);
+	animation: apare-banner 3s linear forwards; /* forwards: ramane ca la 100% */
+}
+
+#banner.ascuns {
+	display: none;
+}
+
+/* 0%: sub ecran; 70%: cu 20px mai sus decat marginea de jos; 100%: lipit de marginea de jos */
+@keyframes apare-banner {
+	0% {
+		transform: translateY(100%);
+		color: var(--culoare-baza-deschisa);
+	}
+
+	70% {
+		transform: translateY(-20px);
+		color: var(--culoare-baza);
+	}
+
+	100% {
+		transform: translateY(0);
+		color: var(--culoare-text);
+	}
+}
+
+/* ca textul din footer sa nu ramana sub banner */
+footer {
+	padding-bottom: 5rem;
+}
+
+@media screen and (max-width: 1000px) {
+	#banner {
+		animation: none;
+	}
+}

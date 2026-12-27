@@ -15,18 +15,23 @@ body {
 
 /* bannerul: scos din footer si pus in susul primei pagini */
 #banner {
+	display: block !important; /* si daca a fost inchis pe ecran */
 	position: absolute;
 	top: 0;
+	bottom: auto;
 	left: 10%;
 	width: 80%;
 	margin: 0;
 	padding: 0.5rem;
 	text-align: center;
+	color: black;
+	background: none;
 	border: 2px dotted black;
+	animation: none;
 }
 
 /* meniul, linkul spre inceput, elementele media si ce depinde de ele */
-nav, #tema, #filtre, #link-top, figure, img, iframe, video, audio, #turbina small, #video, #film, #galerie, #galerie-animata, #duotone, hr {
+nav, #tema, #mesaj-cookies, #recomandate, #filtre, #link-top, figure, img, iframe, video, audio, #turbina small, #video, #film, #galerie, #galerie-animata, #duotone, hr {
 	display: none !important; /* are prioritate fata de selectorii cu id din celelalte fisiere */
 }
 
