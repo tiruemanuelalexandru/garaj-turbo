@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - utilizatori</title>
+	<meta name="description" content="Lista utilizatorilor, pentru administratori.">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "cont"] }) %>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section>
+			<h2>Utilizatori</h2>
+			<div class="table-responsive">
+				<table class="table table-striped table-hover table-bordered align-middle">
+					<thead>
+						<tr>
+							<th>username</th>
+							<th>nume</th>
+							<th>prenume</th>
+							<th>blocat</th>
+							<th>actiune</th>
+						</tr>
+					</thead>
+					<tbody>
+					<% for (let u of lista) { -%>
+						<tr>
+							<td><%= u.username %></td>
+							<td><%= u.nume %></td>
+							<td><%= u.prenume %></td>
+							<td><%= u.blocat ? "da" : "nu" %></td>
+							<td>
+								<form action="/blocare" method="post">
+									<input type="hidden" name="id" value="<%= u.id %>">
+									<button class="btn btn-secondary btn-sm"><%= u.blocat ? "deblocheaza" : "blocheaza" %></button>
+								</form>
+							</td>
+						</tr>
+					<% } -%>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

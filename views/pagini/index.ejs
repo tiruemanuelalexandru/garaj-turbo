@@ -168,7 +168,15 @@
 			<div id="zona-5">
 				<section id="utilizatori-online">
 					<h2>Utilizatori online</h2>
-					<p>Pagina este publica si poate fi consultata fara autentificare.</p>
+					<p>Administratori activi in ultimele 10 minute:</p>
+					<ul>
+					<% for (let a of admini) { -%>
+						<li><%= a.username %> (<a href="mailto:<%= a.email %>"><%= a.email %></a>)</li>
+					<% } -%>
+					</ul>
+				<% if (admini.length == 0) { -%>
+					<p>Niciunul momentan.</p>
+				<% } -%>
 				</section>
 
 				<section id="intrebari">
@@ -193,6 +201,9 @@
 			<div id="zona-6">
 				<section id="date-utilizator">
 					<h2>Datele tale</h2>
+				<% if (locals.utilizator && utilizator.imagine) { -%>
+					<img id="poza-utilizator" src="<%= utilizator.imagine %>" alt="Poza ta">
+				<% } -%>
 					<p>Adresa ta IP: <%= ip %></p>
 					<p id="ultimul-produs">Inca nu ai vazut niciun produs.</p>
 				</section>

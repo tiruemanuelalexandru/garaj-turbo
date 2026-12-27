@@ -116,6 +116,28 @@ h1 {
 	text-align: center;
 }
 
+.zona-login {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.8rem;
+}
+
+.zona-login input {
+	width: 9rem;
+}
+
+.zona-login a {
+	color: var(--culoare-text-bara);
+}
+
+header .alert {
+	margin: 0.8rem 0 0 0;
+	text-align: center;
+}
+
 footer {
 	margin-top: var(--spatiu-grid);
 	border-radius: var(--raza) var(--raza) 0 0;

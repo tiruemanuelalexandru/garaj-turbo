@@ -4,6 +4,7 @@ const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
 const AccesBD = require("./module_proprii/accesbd.js");
+const { adaugaRuteUtilizatori, adminiOnline } = require("./module_proprii/rute_utilizatori.js");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -276,9 +277,12 @@ app.get("/favicon.ico", function (req, res) {
 app.use("/bootstrap-icons", express.static(path.join(__dirname, "node_modules", "bootstrap-icons", "font")));
 app.use("/bootstrap", express.static(path.join(__dirname, "node_modules", "bootstrap", "dist")));
 
+// sesiune, login, inregistrare, profil, administrare
+adaugaRuteUtilizatori(app, afisareEroare);
+
 app.get(["/", "/index", "/home"], async function (req, res) {
 	let galerie = await dateGalerieStatica();
-	res.render("pagini/index", { ip: req.ip, luna: galerie.luna, imagini: galerie.imagini, carusel: await produseAleatoare() });
+	res.render("pagini/index", { ip: req.ip, luna: galerie.luna, imagini: galerie.imagini, carusel: await produseAleatoare(), admini: await adminiOnline() });
 });
 
 app.get("/galerie-statica", async function (req, res) {
@@ -444,6 +448,12 @@ app.get("/*pagina", function (req, res) {
 // aici ajung doar cererile care nu sunt de tip GET: 405 (bonus)
 app.use(function (req, res) {
 	afisareEroare(res, 405);
+});
+
+// orice eroare netratata mai sus; Express recunoaste functia dupa cei 4 parametri
+app.use(function (eroare, req, res, next) {
+	console.error(eroare.message);
+	afisareEroare(res);
 });
 
 app.listen(8080);

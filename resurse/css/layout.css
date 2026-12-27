@@ -54,6 +54,13 @@
 	margin-bottom: 0;
 }
 
+#poza-utilizator {
+	width: 50%;
+	min-width: 80px;
+	max-width: 150px;
+	border-radius: 50%;
+}
+
 /* articolele din zona 8 */
 #service article {
 	margin-bottom: 1rem;

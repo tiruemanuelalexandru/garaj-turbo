@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - inregistrare</title>
+	<meta name="description" content="Fa-ti un cont la Garaj Turbo.">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "cont"] }) %>
+	<script src="/resurse/js/formular-cont.js"></script>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section>
+			<h2>Inregistrare</h2>
+			<p>Campurile cu * sunt obligatorii.</p>
+			<%- include("../fragmente/erori") %>
+			<form class="row g-3" id="form-cont" action="/inregistrare" method="post" enctype="multipart/form-data" novalidate>
+				<%- include("../fragmente/campuri-cont") %>
+				<div class="col-12">
+					<label class="form-label" for="inp-username">Username *</label>
+					<input class="form-control" type="text" id="inp-username" name="username" value="<%= date.username %>" autocomplete="username" required>
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-parola">Parola *</label>
+					<input class="form-control" type="password" id="inp-parola" name="parola" autocomplete="new-password" required>
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-reparola">Reintrodu parola *</label>
+					<input class="form-control" type="password" id="inp-reparola" name="reparola" autocomplete="new-password" required>
+				</div>
+				<div class="col-12">
+					<button class="btn btn-primary">Inregistreaza-te</button>
+				</div>
+			</form>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

@@ -31,7 +31,7 @@ body {
 }
 
 /* meniul, linkul spre inceput, elementele media si ce depinde de ele */
-nav, #tema, #mesaj-cookies, #recomandate, #filtre, #link-top, figure, img, iframe, video, audio, #turbina small, #video, #film, #galerie, #galerie-animata, #duotone, hr {
+nav, #tema, .zona-login, .alert, #mesaj-cookies, #recomandate, #filtre, #link-top, figure, img, iframe, video, audio, #turbina small, #video, #film, #galerie, #galerie-animata, #duotone, hr {
 	display: none !important; /* are prioritate fata de selectorii cu id din celelalte fisiere */
 }
 

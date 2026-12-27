@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - profilul meu</title>
+	<meta name="description" content="Pagina de profil a utilizatorului Garaj Turbo.">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "cont"] }) %>
+	<script src="/resurse/js/formular-cont.js"></script>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section>
+			<h2>Profilul meu</h2>
+			<%- include("../fragmente/erori") %>
+			<form class="row g-3" id="form-cont" action="/profil" method="post" enctype="multipart/form-data" novalidate>
+				<div class="col-12">
+					<label class="form-label" for="inp-username">Username (nu se poate schimba)</label>
+					<input class="form-control" type="text" id="inp-username" name="username" value="<%= utilizator.username %>" autocomplete="username" readonly>
+				</div>
+				<%- include("../fragmente/campuri-cont") %>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-parola-noua">Parola noua (doar daca vrei sa o schimbi)</label>
+					<input class="form-control" type="password" id="inp-parola-noua" name="parola_noua" autocomplete="new-password">
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-reparola">Reintrodu parola noua</label>
+					<input class="form-control" type="password" id="inp-reparola" name="reparola" autocomplete="new-password">
+				</div>
+				<div class="col-12">
+					<label class="form-label" for="inp-parola">Parola actuala *</label>
+					<input class="form-control" type="password" id="inp-parola" name="parola" autocomplete="current-password" required>
+				</div>
+				<div class="col-12">
+					<button class="btn btn-primary">Salveaza</button>
+				</div>
+			</form>
+		</section>
+
+		<section id="stergere-cont">
+			<h2>Stergere cont</h2>
+			<form action="/sterge-cont" method="post">
+				<p>Contul si poza se sterg definitiv.</p>
+				<label class="form-label" for="inp-parola-stergere">Parola</label>
+				<input class="form-control" type="password" id="inp-parola-stergere" name="parola" autocomplete="current-password" required>
+				<button class="btn btn-secondary mt-3">Sterge contul</button>
+			</form>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

@@ -36,7 +36,38 @@
 					</ul>
 				</li>
 				<li><a href="/despre" title="Despre noi" aria-label="Despre noi"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span class="text-meniu">Despre noi</span></a></li>
+			<% if (locals.utilizator) { -%>
+				<li>
+					<a href="/profil" title="Contul meu" aria-label="Contul meu"><i class="fa-solid fa-user" aria-hidden="true"></i> <span class="text-meniu">Contul meu</span></a>
+					<ul>
+						<li><a href="/profil">Profil</a></li>
+						<li><a href="/profil#stergere-cont">Stergere cont</a></li>
+					</ul>
+				</li>
+			<% } -%>
+			<% if (locals.poateVedeaUtilizatori) { -%>
+				<li><a href="/utilizatori" title="Utilizatori"><i class="fa-solid fa-users"></i> <span class="text-meniu">Utilizatori</span></a></li>
+			<% } -%>
+			<% if (locals.poateAdministra) { -%>
+				<li><a href="/administrare" title="Administrare"><i class="fa-solid fa-screwdriver-wrench"></i> <span class="text-meniu">Administrare</span></a></li>
+			<% } -%>
 			</ul>
 		</nav>
 		<h1>Garaj Turbo</h1>
+	<% if (locals.utilizator) { -%>
+		<form class="zona-login" action="/logout" method="post">
+			<span title="<%= utilizator.prenume %> <%= utilizator.nume %>">User: <%= utilizator.username %></span>
+			<button class="btn btn-primary btn-sm">logout</button>
+		</form>
+	<% } else { -%>
+		<form class="zona-login" action="/login" method="post">
+			<input class="form-control form-control-sm" type="text" name="username" placeholder="username" aria-label="username" autocomplete="username" required>
+			<input class="form-control form-control-sm" type="password" name="parola" placeholder="parola" aria-label="parola" autocomplete="current-password" required>
+			<button class="btn btn-primary btn-sm">login</button>
+			<a href="/inregistrare">Inregistrare</a>
+		</form>
+	<% } -%>
+	<% if (locals.mesaj) { -%>
+		<p class="alert alert-warning" role="alert"><%= mesaj %></p>
+	<% } -%>
 	</header>

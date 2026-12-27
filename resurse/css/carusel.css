@@ -10,6 +10,11 @@
 	overflow: hidden;
 }
 
+#carusel-produse .carousel-item a {
+	display: block;
+	border: none;
+}
+
 #carusel-produse img {
 	aspect-ratio: 4 / 3;
 	object-fit: cover;

@@ -1,0 +1,13 @@
+#lista-erori {
+	color: var(--culoare-vizitat);
+	font-weight: bold;
+}
+
+.table {
+	--bs-table-color: var(--culoare-text);
+	--bs-table-bg: var(--culoare-fundal);
+	--bs-table-striped-color: var(--culoare-text);
+	--bs-table-striped-bg: var(--culoare-zona);
+	--bs-table-hover-color: var(--culoare-text);
+	--bs-table-hover-bg: var(--culoare-baza-deschisa);
+}

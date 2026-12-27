@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - administrare</title>
+	<meta name="description" content="Administrarea produselor, pentru administratori.">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "cont"] }) %>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section>
+			<h2><%= prod.id ? "Modifica produsul" : "Adauga un produs" %></h2>
+			<%- include("../fragmente/erori") %>
+			<form class="row g-3" action="/administrare" method="post" enctype="multipart/form-data">
+				<input type="hidden" name="id" value="<%= prod.id %>">
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-nume">Nume</label>
+					<input class="form-control" type="text" id="inp-nume" name="nume" value="<%= prod.nume %>" maxlength="60" required>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-categorie">Categorie</label>
+					<select class="form-select" id="inp-categorie" name="categorie">
+					<% for (let opt of categorii) { -%>
+						<option value="<%= opt %>" <%= opt == prod.categorie ? "selected" : "" %>><%= opt %></option>
+					<% } -%>
+					</select>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-utilizare">Utilizare</label>
+					<select class="form-select" id="inp-utilizare" name="utilizare">
+					<% for (let opt of utilizari) { -%>
+						<option value="<%= opt %>" <%= opt == prod.utilizare ? "selected" : "" %>><%= opt %></option>
+					<% } -%>
+					</select>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-pret">Pret (lei)</label>
+					<input class="form-control" type="number" id="inp-pret" name="pret" value="<%= prod.pret %>" min="0.01" step="0.01" required>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-greutate">Greutate (kg)</label>
+					<input class="form-control" type="number" id="inp-greutate" name="greutate" value="<%= prod.greutate %>" min="0.1" step="0.1" required>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-garantie_luni">Garantie (luni)</label>
+					<input class="form-control" type="number" id="inp-garantie_luni" name="garantie_luni" value="<%= prod.garantie_luni %>" min="0" max="999" required>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-culoare">Culoare</label>
+					<input class="form-control" type="text" id="inp-culoare" name="culoare" value="<%= prod.culoare %>" maxlength="30" required>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-materiale">Materiale, separate prin virgula</label>
+					<input class="form-control" type="text" id="inp-materiale" name="materiale" value="<%= prod.materiale %>" maxlength="200" required>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<label class="form-label" for="inp-data_adaugare">In oferta din</label>
+					<input class="form-control" type="date" id="inp-data_adaugare" name="data_adaugare" value="<%= prod.data_adaugare %>" required>
+				</div>
+				<div class="col-12">
+					<label class="form-label" for="inp-descriere">Descriere</label>
+					<textarea class="form-control" id="inp-descriere" name="descriere" maxlength="1000" required><%= prod.descriere %></textarea>
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-imagine">Imagine<%= prod.id ? " (doar daca vrei sa o schimbi)" : "" %></label>
+					<input class="form-control" type="file" id="inp-imagine" name="imagine" accept="image/*">
+				</div>
+				<div class="col-12 col-md-6">
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" id="inp-montaj" name="montaj_inclus" value="da" <%= prod.montaj_inclus ? "checked" : "" %>>
+						<label class="form-check-label" for="inp-montaj">montaj inclus</label>
+					</div>
+				</div>
+				<div class="col-12">
+					<button class="btn btn-primary"><%= prod.id ? "Salveaza" : "Adauga" %></button>
+				<% if (prod.id) { -%>
+					<a class="btn btn-secondary" href="/administrare">Renunta</a>
+				<% } -%>
+				</div>
+			</form>
+		</section>
+
+		<section>
+			<h2>Produsele existente</h2>
+			<div class="table-responsive">
+				<table class="table table-striped table-hover table-bordered align-middle">
+					<thead>
+						<tr>
+							<th>id</th>
+							<th>nume</th>
+							<th>categorie</th>
+							<th>pret</th>
+							<th>actiuni</th>
+						</tr>
+					</thead>
+					<tbody>
+					<% for (let p of produse) { -%>
+						<tr>
+							<td><%= p.id %></td>
+							<td><a href="/produs/<%= p.id %>"><%= p.nume %></a></td>
+							<td><%= p.categorie %></td>
+							<td><%= p.pret %></td>
+							<td>
+								<form class="d-flex gap-2" action="/administrare/stergere" method="post" onsubmit="return confirm('Sigur stergi produsul?')">
+									<a class="btn btn-secondary btn-sm" href="/administrare?id=<%= p.id %>">modifica</a>
+									<input type="hidden" name="id" value="<%= p.id %>">
+									<button class="btn btn-primary btn-sm">sterge</button>
+								</form>
+							</td>
+						</tr>
+					<% } -%>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>

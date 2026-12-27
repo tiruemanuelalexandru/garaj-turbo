@@ -1,0 +1,26 @@
+<%# campurile comune pentru inregistrare si profil; date = valorile completate %>
+<% let nasterii = date.data_nasterii instanceof Date ? date.data_nasterii.toLocaleDateString("sv-SE") : date.data_nasterii; -%>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-nume">Nume *</label>
+					<input class="form-control" type="text" id="inp-nume" name="nume" value="<%= date.nume %>" required>
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-prenume">Prenume *</label>
+					<input class="form-control" type="text" id="inp-prenume" name="prenume" value="<%= date.prenume %>" required>
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-email">E-mail *</label>
+					<input class="form-control" type="text" id="inp-email" name="email" value="<%= date.email %>" autocomplete="email" required>
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-nasterii">Data nasterii</label>
+					<input class="form-control" type="date" id="inp-nasterii" name="data_nasterii" value="<%= nasterii %>">
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-chat">Culoare chat</label>
+					<input class="form-control form-control-color" type="color" id="inp-chat" name="culoare_chat" value="<%= /^#/.test(date.culoare_chat) ? date.culoare_chat : "#000000" %>">
+				</div>
+				<div class="col-12 col-md-6">
+					<label class="form-label" for="inp-imagine">Poza</label>
+					<input class="form-control" type="file" id="inp-imagine" name="imagine" accept="image/*">
+				</div>

@@ -213,7 +213,7 @@ function adaugaRuteUtilizatori(app, afisareEroare) {
 			date = formular.date;
 
 			let erori = [];
-			for (let camp of ["nume", "prenume", "username", "parola", "email"])
+			for (let camp of ["nume", "prenume", "username", "parola", "reparola", "email"])
 				if (!date[camp])
 					erori.push("Campul " + camp + " este obligatoriu.");
 

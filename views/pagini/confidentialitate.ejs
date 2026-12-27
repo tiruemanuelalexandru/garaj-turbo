@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+	<title>Garaj Turbo - politica de confidentialitate</title>
+	<meta name="description" content="Ce date pastreaza site-ul Garaj Turbo si pentru cat timp.">
+	<%- include("../fragmente/head", { stiluri: ["pagina", "cont"] }) %>
+</head>
+<body id="inceput">
+	<%- include("../fragmente/header") %>
+
+	<main>
+		<section>
+			<h2>Politica de confidentialitate</h2>
+			<h3>Ce date pastram</h3>
+			<ul>
+				<li>Datele contului: nume, prenume, username, e-mail, data nasterii, culoarea pentru chat si poza, daca le-ai completat.</li>
+				<li>Parola, doar criptata. Nici noi nu o putem citi.</li>
+				<li>Adresa IP si paginile accesate, timp de cel mult o zi si o ora. Le folosim ca sa stim cine e online.</li>
+			</ul>
+			<h3>Cookie-uri si date din browser</h3>
+			<ul>
+				<li>un cookie de sesiune, daca te loghezi;</li>
+				<li>un cookie care tine minte ca ai inchis bannerul (jumatate de zi);</li>
+				<li>un cookie cu ultimul produs vazut (7 zile);</li>
+				<li>tema aleasa, pastrata in localStorage.</li>
+			</ul>
+			<h3>Cine vede datele</h3>
+			<p>Administratorii vad numele si username-ul utilizatorilor. Adresele de mail ale administratorilor online sunt publice. Nu dam datele altor firme.</p>
+			<h3>Stergerea datelor</h3>
+			<p>Cand iti stergi contul, se sterg si datele, si poza.</p>
+		</section>
+	</main>
+
+	<%- include("../fragmente/footer") %>
+</body>
+</html>
